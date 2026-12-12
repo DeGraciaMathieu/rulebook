@@ -1,0 +1,88 @@
+"""Point d'entrée : rulebook ingest | chat | list."""
+
+import argparse
+import json
+import sys
+
+from .config import GAMES_DIR, META_FILE
+
+
+def _list_games() -> None:
+    games = []
+    if GAMES_DIR.is_dir():
+        for meta_path in sorted(GAMES_DIR.glob(f"*/{META_FILE}")):
+            games.append(json.loads(meta_path.read_text(encoding="utf-8")))
+    if not games:
+        print("Aucun jeu ingéré. Commence par : uv run rulebook ingest <pdf>")
+        return
+    for meta in games:
+        print(f"{meta['slug']:<30} {meta['name']}  (ingéré le {meta['ingested_at'][:10]})")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        prog="rulebook",
+        description="Extrait les règles d'un PDF de jeu de société et permet "
+        "de les interroger en chat.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_ingest = sub.add_parser(
+        "ingest", help="Extraire les règles d'un PDF (deux passes d'analyse)"
+    )
+    p_ingest.add_argument("pdf", help="Chemin vers le PDF de règles")
+    p_ingest.add_argument(
+        "--name", help="Nom du jeu (par défaut : déduit du nom du fichier)"
+    )
+
+    p_chat = sub.add_parser("chat", help="Poser des questions de règles sur un jeu")
+    p_chat.add_argument("game", help="Identifiant du jeu (voir `rulebook list`)")
+    p_chat.add_argument(
+        "--pdf",
+        action="store_true",
+        help="Inclure le PDF original en contexte pour vérification "
+        "(plus précis, plus cher au premier tour puis mis en cache)",
+    )
+
+    p_serve = sub.add_parser("serve", help="Lancer le chat web local")
+    p_serve.add_argument("--host", default="127.0.0.1")
+    p_serve.add_argument("--port", type=int, default=8321)
+
+    sub.add_parser("list", help="Lister les jeux ingérés")
+
+    args = parser.parse_args()
+
+    if args.command == "list":
+        _list_games()
+        return
+
+    import anthropic
+
+    try:
+        if args.command == "ingest":
+            from .ingest import ingest
+
+            ingest(args.pdf, args.name)
+        elif args.command == "chat":
+            from .chat import chat
+
+            chat(args.game, include_pdf=args.pdf)
+        elif args.command == "serve":
+            from .web import serve
+
+            print(f"Chat web : http://{args.host}:{args.port} (Ctrl-C pour arrêter)")
+            serve(host=args.host, port=args.port)
+    except anthropic.AuthenticationError:
+        print(
+            "Authentification impossible : définis ANTHROPIC_API_KEY "
+            "ou connecte-toi avec `ant auth login`.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+    except KeyboardInterrupt:
+        print()
+        sys.exit(130)
+
+
+if __name__ == "__main__":
+    main()
