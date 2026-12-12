@@ -6,12 +6,12 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-import anthropic
 import yaml
 from rich.console import Console
 from rich.table import Table
 
-from .config import BETAS, FALLBACKS, GAMES_DIR, MODEL
+from .backends import BackendError, get_backend
+from .config import GAMES_DIR, MODEL
 from .kb import GameNotFoundError, build_system, load_game
 
 console = Console()
@@ -60,29 +60,7 @@ def _cited_pages(text: str) -> set[int]:
     return pages
 
 
-def _ask(client: anthropic.Anthropic, system: str, question: str) -> tuple[str, dict]:
-    """Pose une question en un tour, avec les mêmes paramètres que le chat."""
-    message = client.beta.messages.create(
-        model=MODEL,
-        max_tokens=16000,
-        betas=BETAS,
-        fallbacks=FALLBACKS,
-        output_config={"effort": "high"},
-        cache_control={"type": "ephemeral"},
-        system=system,
-        messages=[{"role": "user", "content": question}],
-    )
-    answer = "".join(block.text for block in message.content if block.type == "text")
-    usage = {
-        "input": message.usage.input_tokens,
-        "cache_write": message.usage.cache_creation_input_tokens or 0,
-        "cache_read": message.usage.cache_read_input_tokens or 0,
-        "output": message.usage.output_tokens,
-    }
-    return answer, usage
-
-
-def _judge(client: anthropic.Anthropic, entry: dict, answer: str) -> list[dict]:
+def _judge(backend, entry: dict, answer: str) -> tuple[list[dict], dict]:
     """Verdict du juge pour chaque point clé : couvert / absent / contredit."""
     prompt = (
         f"Question posée :\n{entry['question']}\n\n"
@@ -90,15 +68,9 @@ def _judge(client: anthropic.Anthropic, entry: dict, answer: str) -> list[dict]:
         + "\n".join(f"- {p}" for p in entry["key_points"])
         + f"\n\nRéponse de l'assistant :\n{answer}"
     )
-    message = client.messages.create(
-        model=JUDGE_MODEL,
-        max_tokens=2000,
-        system=JUDGE_SYSTEM,
-        messages=[{"role": "user", "content": prompt}],
-    )
-    text = "".join(block.text for block in message.content if block.type == "text")
+    text, usage = backend.ask(JUDGE_SYSTEM, prompt, model=JUDGE_MODEL)
     payload = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.MULTILINE)
-    return json.loads(payload)["verdicts"]
+    return json.loads(payload)["verdicts"], usage
 
 
 def _status(verdicts: list[dict], citation_ok: bool) -> str:
@@ -123,7 +95,7 @@ def _estimate_cost(usage: dict) -> float | None:
     ) / 1_000_000
 
 
-def run_eval(slug: str, limit: int | None = None) -> None:
+def run_eval(slug: str, limit: int | None = None, backend_name: str | None = None) -> None:
     try:
         meta, rules, edge_cases = load_game(slug)
     except GameNotFoundError:
@@ -133,26 +105,29 @@ def run_eval(slug: str, limit: int | None = None) -> None:
     if limit:
         golden = golden[:limit]
     system = build_system(meta, rules, edge_cases)
-    client = anthropic.Anthropic()
+    backend = get_backend(backend_name)
 
     console.print(
         f"[bold]Éval — {meta['name']}[/bold] : {len(golden)} questions, "
-        f"arbitre {MODEL}, juge {JUDGE_MODEL}\n"
+        f"arbitre {MODEL}, juge {JUDGE_MODEL}, backend {backend.name}\n"
     )
 
     results = []
     totals = {"input": 0, "cache_write": 0, "cache_read": 0, "output": 0}
+    total_cost = 0.0
     interrupted = None
     for i, entry in enumerate(golden, 1):
         console.print(f"[dim]{i}/{len(golden)}[/dim] {entry['id']} … ", end="")
         try:
-            answer, usage = _ask(client, system, entry["question"])
+            answer, usage = backend.ask(system, entry["question"], model=MODEL, effort="high")
             for key in totals:
                 totals[key] += usage[key]
-            verdicts = _judge(client, entry, answer)
-        except (anthropic.APIConnectionError, anthropic.APIStatusError) as exc:
+            total_cost += usage.get("cost_usd") or 0.0
+            verdicts, judge_usage = _judge(backend, entry, answer)
+            total_cost += judge_usage.get("cost_usd") or 0.0
+        except BackendError as exc:
             interrupted = str(exc)
-            console.print(f"\n[red]Erreur API : {exc}[/red]")
+            console.print(f"\n[red]Erreur : {exc}[/red]")
             console.print("[yellow]Run interrompu, résultats partiels enregistrés.[/yellow]")
             break
         expected = set(entry["expected_pages"])
@@ -183,9 +158,10 @@ def run_eval(slug: str, limit: int | None = None) -> None:
             "model": MODEL,
             "judge_model": JUDGE_MODEL,
             "effort": "high",
+            "backend": backend.name,
             "questions": len(results),
         },
-        "summary": {**counts, "usage": totals},
+        "summary": {**counts, "usage": totals, "cost_usd": round(total_cost, 4) or None},
         "results": results,
     }
     if interrupted:
@@ -229,9 +205,12 @@ def _print_summary(run: dict) -> None:
         f"{s['usage']['cache_write']:,} cache écrit · "
         f"{s['usage']['cache_read']:,} cache lu / {s['usage']['output']:,} sortie"
     )
-    cost = _estimate_cost(s["usage"])
-    if cost is not None:
-        line += f" ≈ {cost:.2f} $ (arbitre seul)"
+    if s.get("cost_usd"):
+        line += f" ≈ {s['cost_usd']:.2f} $ (suivi Claude Code, couvert par l'abonnement)"
+    else:
+        cost = _estimate_cost(s["usage"])
+        if cost is not None:
+            line += f" ≈ {cost:.2f} $ (arbitre seul)"
     console.print(line)
 
 

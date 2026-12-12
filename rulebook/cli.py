@@ -43,6 +43,12 @@ def main() -> None:
         help="Inclure le PDF original en contexte pour vérification "
         "(plus précis, plus cher au premier tour puis mis en cache)",
     )
+    p_chat.add_argument(
+        "--backend",
+        choices=["api", "claude"],
+        help="api : crédits API (défaut) ; claude : abonnement via Claude Code "
+        "(ou RULEBOOK_BACKEND)",
+    )
 
     p_serve = sub.add_parser("serve", help="Lancer le chat web local")
     p_serve.add_argument("--host", default="127.0.0.1")
@@ -56,6 +62,12 @@ def main() -> None:
     p_eval.add_argument("game", nargs="?", help="Identifiant du jeu (voir `rulebook list`)")
     p_eval.add_argument(
         "--limit", type=int, help="Ne jouer que les N premières questions (test rapide)"
+    )
+    p_eval.add_argument(
+        "--backend",
+        choices=["api", "claude"],
+        help="api : crédits API (défaut) ; claude : abonnement via Claude Code "
+        "(ou RULEBOOK_BACKEND)",
     )
     p_eval.add_argument(
         "--compare",
@@ -80,14 +92,14 @@ def main() -> None:
         elif args.command == "chat":
             from .chat import chat
 
-            chat(args.game, include_pdf=args.pdf)
+            chat(args.game, include_pdf=args.pdf, backend_name=args.backend)
         elif args.command == "eval":
             from .eval import compare, run_eval
 
             if args.compare:
                 compare(*args.compare)
             elif args.game:
-                run_eval(args.game, limit=args.limit)
+                run_eval(args.game, limit=args.limit, backend_name=args.backend)
             else:
                 parser.error("eval : indiquer un jeu, ou --compare RUN_A RUN_B")
         elif args.command == "serve":
