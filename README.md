@@ -102,13 +102,19 @@ so two runs (e.g. Opus vs Sonnet as the referee) can be compared with
 ## Backends
 
 By default rulebook calls the Anthropic API directly (`anthropic` SDK, billed
-in API credits). The `claude` backend routes `chat` and `eval` through Claude
-Code in headless mode (`claude -p`), so requests are covered by a Claude
-subscription (Pro/Max) instead of API credits:
+in API credits). Two other backends are available for `chat` and `eval`:
+
+- `claude` routes requests through Claude Code in headless mode (`claude -p`),
+  so they are covered by a Claude subscription (Pro/Max) instead of API
+  credits;
+- `openai` calls the OpenAI API (`OPENAI_API_KEY`), mainly to benchmark the
+  referee on other models: `claude-opus-5-5` / `claude-sonnet-5-5` are mapped
+  to `gpt-6.2-astra` / `gpt-6.2-sol` (see `OPENAI_MODEL` in
+  `rulebook/config.py`).
 
 ```bash
 uv run rulebook chat re2 --backend claude
-uv run rulebook eval re2 --backend claude
+uv run rulebook eval re2 --backend openai
 export RULEBOOK_BACKEND=claude                 # or set it once
 ```
 
@@ -117,8 +123,8 @@ Requirements and caveats:
 - Claude Code must be installed and logged in with the claude.ai account
   (`/login`). The subprocess strips `ANTHROPIC_API_KEY` from its environment,
   because a key would silently take precedence over the subscription login.
-- Chat answers are not streamed on this backend, and `--pdf` mode and
-  `ingest` remain API-only.
+- Chat answers are not streamed on these backends, and `--pdf` mode and
+  `ingest` remain Anthropic-API-only.
 - The dollar amounts shown are Claude Code's client-side tracking, not a
   bill — subscription usage counts against the plan's rate limits.
 - Anthropic requires an API key for products built for third parties; the

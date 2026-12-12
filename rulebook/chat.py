@@ -9,19 +9,17 @@ from rich.console import Console
 from rich.live import Live
 from rich.markdown import Markdown
 
-from .backends import BackendError, ClaudeChat, get_backend
+from .backends import BackendError, ClaudeChat, OpenAIChat, get_backend
 from .config import BETAS, FALLBACKS, GAMES_DIR, META_FILE, MODEL
 from .kb import GameNotFoundError, build_system, list_games, load_game
 
 console = Console()
 
 
-def _chat_claude(meta: dict, system: str) -> None:
-    """Boucle de chat sur l'abonnement, via Claude Code headless (sans streaming)."""
-    session = ClaudeChat(system)
+def _chat_session(meta: dict, session, label: str) -> None:
+    """Boucle de chat sans streaming, pour les backends claude et openai."""
     console.print(
-        f"[bold]Arbitre de règles — {meta['name']}[/bold] "
-        "[dim](abonnement Claude Code)[/dim]"
+        f"[bold]Arbitre de règles — {meta['name']}[/bold] [dim]({label})[/dim]"
     )
     console.print("[dim]/reset efface la conversation, /quit quitte.[/dim]\n")
     while True:
@@ -92,11 +90,16 @@ def chat(slug: str, include_pdf: bool = False, backend_name: str | None = None) 
     system = build_system(meta, rules, edge_cases)
 
     backend = get_backend(backend_name)
-    if backend.name == "claude":
+    if backend.name != "api":
         if include_pdf:
-            console.print("[red]Le mode --pdf n'est pas supporté avec le backend claude.[/red]")
+            console.print(
+                f"[red]Le mode --pdf n'est pas supporté avec le backend {backend.name}.[/red]"
+            )
             sys.exit(1)
-        _chat_claude(meta, system)
+        if backend.name == "claude":
+            _chat_session(meta, ClaudeChat(system), "abonnement Claude Code")
+        else:
+            _chat_session(meta, OpenAIChat(system), "OpenAI API")
         return
 
     client = anthropic.Anthropic()

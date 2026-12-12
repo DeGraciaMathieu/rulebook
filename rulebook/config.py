@@ -5,6 +5,11 @@ import unicodedata
 from pathlib import Path
 
 MODEL = "claude-opus-5-5"
+JUDGE_MODEL = "claude-sonnet-5-5"
+
+# Équivalents utilisés par le backend openai.
+OPENAI_MODEL = "gpt-6.2-astra"
+OPENAI_JUDGE_MODEL = "gpt-6.2-sol"
 
 # Fallback serveur en cas de refus d'un classifieur de sûreté : la requête est
 # rejouée automatiquement sur un modèle de repli dans le même appel.

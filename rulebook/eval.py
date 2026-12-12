@@ -11,17 +11,20 @@ from rich.console import Console
 from rich.table import Table
 
 from .backends import BackendError, get_backend
-from .config import GAMES_DIR, MODEL
+from .config import GAMES_DIR, JUDGE_MODEL, MODEL
 from .kb import GameNotFoundError, build_system, load_game
 
 console = Console()
 
-JUDGE_MODEL = "claude-sonnet-5-5"
 GOLDEN_FILE = "golden.yaml"
 RUNS_DIR = Path(__file__).resolve().parent.parent / "evals" / "runs"
 
 # Prix en $ / M tokens (entrée, écriture cache, lecture cache, sortie).
-PRICES = {"claude-opus-5-5": (4.0, 5.0, 0.4, 20.0)}
+PRICES = {
+    "claude-opus-5-5": (4.0, 5.0, 0.4, 20.0),
+    "gpt-6.2-astra": (8.0, 8.0, 0.4, 40.0),
+    "gpt-6.2-sol": (2.0, 2.0, 0.1, 10.0),
+}
 
 JUDGE_SYSTEM = """\
 Tu es le correcteur d'un benchmark de questions de règles de jeu de société.
@@ -82,8 +85,8 @@ def _status(verdicts: list[dict], citation_ok: bool) -> str:
     return "pass"
 
 
-def _estimate_cost(usage: dict) -> float | None:
-    prices = PRICES.get(MODEL)
+def _estimate_cost(usage: dict, model: str) -> float | None:
+    prices = PRICES.get(model)
     if not prices:
         return None
     per_in, per_write, per_read, per_out = prices
@@ -107,9 +110,11 @@ def run_eval(slug: str, limit: int | None = None, backend_name: str | None = Non
     system = build_system(meta, rules, edge_cases)
     backend = get_backend(backend_name)
 
+    arbiter_model = backend.resolve_model(MODEL)
+    judge_model = backend.resolve_model(JUDGE_MODEL)
     console.print(
         f"[bold]Éval — {meta['name']}[/bold] : {len(golden)} questions, "
-        f"arbitre {MODEL}, juge {JUDGE_MODEL}, backend {backend.name}\n"
+        f"arbitre {arbiter_model}, juge {judge_model}, backend {backend.name}\n"
     )
 
     results = []
@@ -155,8 +160,8 @@ def run_eval(slug: str, limit: int | None = None, backend_name: str | None = Non
         "game": slug,
         "ran_at": datetime.now(timezone.utc).isoformat(),
         "config": {
-            "model": MODEL,
-            "judge_model": JUDGE_MODEL,
+            "model": arbiter_model,
+            "judge_model": judge_model,
             "effort": "high",
             "backend": backend.name,
             "questions": len(results),
@@ -208,7 +213,7 @@ def _print_summary(run: dict) -> None:
     if s.get("cost_usd"):
         line += f" ≈ {s['cost_usd']:.2f} $ (suivi Claude Code, couvert par l'abonnement)"
     else:
-        cost = _estimate_cost(s["usage"])
+        cost = _estimate_cost(s["usage"], run["config"]["model"])
         if cost is not None:
             line += f" ≈ {cost:.2f} $ (arbitre seul)"
     console.print(line)
