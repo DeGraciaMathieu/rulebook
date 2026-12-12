@@ -1,0 +1,548 @@
+{
+  "game": "re2",
+  "ran_at": "2026-12-12T20:25:17.861088+00:00",
+  "config": {
+    "model": "gpt-6.2-astra",
+    "judge_model": "gpt-6.2-sol",
+    "effort": "high",
+    "backend": "openai",
+    "questions": 17
+  },
+  "summary": {
+    "pass": 16,
+    "partial": 0,
+    "fail": 1,
+    "usage": {
+      "input": 29670,
+      "cache_write": 0,
+      "cache_read": 468368,
+      "output": 1937
+    },
+    "cost_usd": null
+  },
+  "results": [
+    {
+      "id": "actions-par-activation",
+      "category": "base",
+      "question": "Combien d'actions mon personnage peut-il faire pendant son activation ?",
+      "answer": "Votre personnage peut effectuer **jusqu’à 4 actions** pendant la phase d’Action de son activation. Il peut répéter la même action : par exemple, effectuer quatre déplacements [p. 10].\n\nIl peut s’arrêter avant la quatrième action, **sauf s’il se trouve dans la même case qu’un ennemi, un cadavre ou un boss**. Dans ce cas, il ne peut pas renoncer à ses actions restantes [p. 10].",
+      "verdicts": [
+        {
+          "point": "Jusqu'à 4 actions pendant la Phase d'Action",
+          "verdict": "couvert"
+        },
+        {
+          "point": "La même action peut être répétée plusieurs fois",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        10
+      ],
+      "cited_pages": [
+        10
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 29294,
+        "cache_write": 0,
+        "cache_read": 0,
+        "output": 100,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "sauter-actions-ennemi",
+      "category": "piege",
+      "question": "Je suis dans la même case qu'un zombie, est-ce que je peux renoncer à mes actions restantes ?",
+      "answer": "**Non.** Tant que vous partagez la case du zombie, vous ne pouvez pas renoncer à vos actions restantes. Cette interdiction vaut aussi si votre case contient un cadavre ou un boss [p. 10].\n\nSi vous tentez de vous déplacer, le zombie vous attaque avant le déplacement. Si vous réussissez l’esquive et entrez dans une case sans ennemi, cadavre ni boss, vous pouvez alors renoncer aux actions qui vous restent. Si vous ratez l’esquive, vous restez sur place et l’action est dépensée [p. 10, 13].",
+      "verdicts": [
+        {
+          "point": "Non : impossible de sauter des actions dans la même case qu'un ennemi (idem cadavre ou boss)",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        10
+      ],
+      "cited_pages": [
+        10,
+        13
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 29,
+        "cache_write": 0,
+        "cache_read": 29273,
+        "output": 131,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "diagonale-coin",
+      "category": "base",
+      "question": "Est-ce que je peux me déplacer en diagonale ?",
+      "answer": "**Oui.** Une action de déplacement suffit pour aller dans une case adjacente en diagonale, à condition de ne traverser ni mur ni coin. Si un coin bloque la diagonale, il faut le contourner : dans l’exemple de Leon, cela coûte **deux actions de déplacement** au lieu d’une [p. 10].",
+      "verdicts": [
+        {
+          "point": "Oui, vers n'importe quelle case adjacente y compris en diagonale",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Mais on ne peut pas traverser un coin",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        10
+      ],
+      "cited_pages": [
+        10
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 18,
+        "cache_write": 0,
+        "cache_read": 29273,
+        "output": 75,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "portes-ennemis",
+      "category": "base",
+      "question": "Est-ce que les zombies peuvent ouvrir les portes ?",
+      "answer": "**Non.** Les Zombies, comme tous les ennemis, ne peuvent pas ouvrir les portes [p. 17]. Ils peuvent toutefois passer d’une tuile à l’autre si la porte est déjà ouverte [p. 8, 12].",
+      "verdicts": [
+        {
+          "point": "Non, les ennemis ne peuvent pas ouvrir les portes",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        17
+      ],
+      "cited_pages": [
+        8,
+        12,
+        17
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 17,
+        "cache_write": 0,
+        "cache_read": 29273,
+        "output": 54,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "tir-rapide",
+      "category": "icone",
+      "question": "Comment fonctionne l'icône tir rapide sur le pistolet ?",
+      "answer": "**Le tir rapide permet de lancer jusqu’à 3 dés bleus avec le pistolet en une seule action d’attaque.** L’icône représente un projectile avec des lignes de vitesse. Le pistolet lance normalement 1 dé bleu pour 1 munition ; chaque munition supplémentaire ajoute 1 dé bleu, jusqu’à 2 dés supplémentaires [p. 11, 18].\n\n| Munitions dépensées au total | Dés bleus lancés |\n|---|---|\n| 1 | 1 |\n| 2 | 2 |\n| 3 | 3 |\n\n**Choisissez avant de lancer les dés** : il faut avoir assez de munitions sur le cadran, et elles sont dépensées même si l’attaque rate. Il s’agit toujours d’une seule attaque contre une seule cible [p. 11].",
+      "verdicts": [
+        {
+          "point": "Dépenser 1 munition supplémentaire pour lancer 1 dé bleu de plus",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Ou 2 munitions supplémentaires pour 2 dés bleus de plus",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        11,
+        18
+      ],
+      "cited_pages": [
+        11,
+        18
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 21,
+        "cache_write": 0,
+        "cache_read": 29273,
+        "output": 181,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "attaque-ratee-meme-case",
+      "category": "cas-limite",
+      "question": "Je rate mon attaque contre un zombie qui est dans ma case, que se passe-t-il ?",
+      "answer": "**Le Zombie riposte immédiatement : son attaque de base te touche automatiquement, sans jet d’esquive.** Tu subis **1 dégât** et tu descends ton marqueur de santé d’un niveau [p. 9, 13, 24].\n\n**Peux-tu ensuite le repousser ?** Le livret autorise la poussée après une *esquive ratée*, mais ici il n’y a pas de jet [p. 12–13]. **Interprétation d’arbitrage :** oui, tu peux repousser le Zombie qui t’a touché dans une case adjacente accessible où il reste de la place [p. 8, 11].\n\nLes autres ennemis non touchés sur ta tuile ou sur une tuile liée effectuent aussi une réaction de déplacement, sauf ceux qui sont déjà dans la case d’un personnage : ils restent sur place [p. 13].",
+      "verdicts": [
+        {
+          "point": "L'ennemi ciblé effectue une attaque de base",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Cette attaque ne peut pas être esquivée",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        13,
+        24
+      ],
+      "cited_pages": [
+        8,
+        9,
+        11,
+        12,
+        13,
+        24
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 26,
+        "cache_write": 0,
+        "cache_read": 29273,
+        "output": 194,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "reaction-menace",
+      "category": "base",
+      "question": "Pendant la Phase de Réaction, trois ennemis sont à portée de mon personnage. Combien d'entre eux m'attaquent ?",
+      "answer": "**Un seul ennemi vous attaque : celui dont le niveau de menace est le plus élevé** parmi ceux qui sont à portée et ont une ligne de vue sur vous. En cas d’égalité de menace, le joueur qui contrôle le personnage actif choisit l’attaquant [p. 12-13].\n\nSi les trois peuvent vous attaquer, les deux autres contribuent à cette attaque : ils n’attaquent pas séparément et ne se déplacent pas. Il vous faut alors au moins une **flèche circulaire complète** pour esquiver [p. 12, 24].",
+      "verdicts": [
+        {
+          "point": "Un seul attaque : celui au niveau de menace le plus élevé",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Les autres ne réagissent pas, ils sont considérés comme ayant contribué à l'attaque",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        12
+      ],
+      "cited_pages": [
+        12,
+        13,
+        24
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 34,
+        "cache_write": 0,
+        "cache_read": 29273,
+        "output": 124,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "tuile-liee",
+      "category": "base",
+      "question": "C'est quoi exactement une tuile liée ?",
+      "answer": "**Pour l’arbitrage, une tuile est liée à celle du personnage actif si au moins une porte ouverte relie directement les deux.** Si toutes les portes entre elles sont fermées, elles ne sont pas liées. Les ennemis sur la tuile du personnage actif **et** sur les tuiles liées sont concernés par la phase de Réaction [p. 12].\n\nLe livret dit « reliée à la tuile du personnage actif par une ou plusieurs portes ouvertes », sans préciser si les liaisons s’enchaînent [p. 12]. **Interprétation retenue :** si le personnage est sur A et que les portes A–B et B–C sont ouvertes, **B est liée à A, mais C ne l’est pas**, sauf si une porte ouverte relie aussi A directement à C.",
+      "verdicts": [
+        {
+          "point": "Une tuile reliée à celle du personnage actif par une ou plusieurs portes ouvertes",
+          "verdict": "contredit"
+        },
+        {
+          "point": "Une porte fermée ne lie pas les tuiles",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        12
+      ],
+      "cited_pages": [
+        12
+      ],
+      "citation_ok": true,
+      "status": "fail",
+      "usage": {
+        "input": 16,
+        "cache_write": 0,
+        "cache_read": 29273,
+        "output": 176,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "licker-scuttler",
+      "category": "ennemi",
+      "question": "Pourquoi le Licker se déplace quand je me déplace, alors que ce n'est pas son tour ?",
+      "answer": "**Le Licker n’a pas de tour à attendre : sa règle spéciale *Scuttler* lui permet de réagir pendant ton activation.** À chaque action de déplacement que tu effectues sur sa tuile ou sur une tuile liée à la sienne par une porte ouverte, il effectue une **réaction de déplacement**, pas une attaque [p. 12, 19].\n\n**Exception :** si tu commences ce déplacement dans la même case que le Licker, *Scuttler* ne se déclenche pas. Pour quitter sa case, tu dois en revanche esquiver l’attaque de base déclenchée avant ton déplacement [p. 13, 19].",
+      "verdicts": [
+        {
+          "point": "Règle Scuttler : il effectue une réaction de déplacement à chaque action de déplacement d'un personnage sur la même tuile ou une tuile liée",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Exception : le personnage a commencé son déplacement dans la case du Licker",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        5,
+        19
+      ],
+      "cited_pages": [
+        12,
+        13,
+        19
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 29,
+        "cache_write": 0,
+        "cache_read": 29273,
+        "output": 144,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "repousser-boss",
+      "category": "piege",
+      "question": "Puis-je repousser le G-Mutant avec un petit impact de mon pistolet ?",
+      "answer": "**Non.** Un petit impact au pistolet permet normalement de repousser la cible, mais n’inflige aucun dégât [p. 11]. Le G-Mutant est un boss : il ne peut pas être repoussé [p. 22]. Il reste donc sur place et ne perd aucun point de vie.",
+      "verdicts": [
+        {
+          "point": "Non, les boss ne peuvent pas être repoussés",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        22
+      ],
+      "cited_pages": [
+        11,
+        22
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 26,
+        "cache_write": 0,
+        "cache_read": 29273,
+        "output": 71,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "quitter-tuile-boss",
+      "category": "piege",
+      "question": "Le combat tourne mal, est-ce que je peux fuir la tuile du boss ?",
+      "answer": "**Non.** Dès que ton personnage se trouve sur la tuile du boss, il ne peut plus la quitter tant que le boss est en vie, même par une porte ouverte. Tu peux te replier sur une autre case de la même tuile, mais pour en sortir, il faut d’abord vaincre le boss [p. 22].",
+      "verdicts": [
+        {
+          "point": "Non : un personnage sur la tuile d'un boss ne peut plus la quitter tant que le boss n'est pas tué",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        22
+      ],
+      "cited_pages": [
+        22
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 25,
+        "cache_write": 0,
+        "cache_read": 29273,
+        "output": 74,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "reanimation",
+      "category": "base",
+      "question": "Comment réanimer un personnage inconscient, et dans quel état revient-il ?",
+      "answer": "Un autre personnage doit dépenser une action **Utiliser un objet** et défausser un **First-Aid Spray**. Il doit être dans la même case que le personnage inconscient ou dans une case adjacente, avec une ligne de vue sur lui [p. 8, 10, 18].\n\n**Relevez immédiatement la figurine et placez son marqueur de santé sur *Caution* (Attention).** Le personnage s’activera normalement à sa prochaine activation. Une herbe ne permet pas de le réanimer [p. 18].",
+      "verdicts": [
+        {
+          "point": "Un autre personnage utilise un First-Aid Spray depuis la même case ou une case adjacente",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Le personnage se relève avec son marqueur sur Caution",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        18
+      ],
+      "cited_pages": [
+        8,
+        10,
+        18
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 23,
+        "cache_write": 0,
+        "cache_read": 29273,
+        "output": 123,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "herbes-inventaire",
+      "category": "cas-limite",
+      "question": "Les herbes comptent-elles dans ma limite d'inventaire ?",
+      "answer": "**Oui, mais si vous portez au moins une Herbe verte, toutes vos herbes réunies ne comptent que pour un seul emplacement.**\n\nLa règle exempte les herbes « supplémentaires » si vous possédez une Herbe verte [p. 18]. **Interprétation retenue :** la première Herbe verte compte ; les autres herbes ne comptent pas. Sans Herbe verte, chaque herbe occupe un emplacement [p. 6, 18].",
+      "verdicts": [
+        {
+          "point": "Si le personnage possède une Green Herb, les herbes supplémentaires ne comptent pas dans la limite",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        18
+      ],
+      "cited_pages": [
+        6,
+        18
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 21,
+        "cache_write": 0,
+        "cache_read": 29273,
+        "output": 105,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "tension-impossible",
+      "category": "cas-limite",
+      "question": "Je pioche une carte Tension qui fait apparaître des zombies, mais il n'en reste plus. Que faire ?",
+      "answer": "**Défaussez la carte Tension sans faire apparaître de Zombie, puis piochez deux cartes Tension supplémentaires.** Résolvez-les dans l’ordre de pioche. Le livret donne l’absence de figurines disponibles comme exemple de carte impossible à résoudre [p. 13].\n\nSi la pioche est vide au moment de tirer l’une de ces cartes, remélangez la défausse en **1A ou 2A** [p. 15, 20]. **À partir du 3A**, cette pioche impossible entraîne la défaite [p. 21].",
+      "verdicts": [
+        {
+          "point": "Défausser la carte",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Piocher deux cartes de plus",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        13
+      ],
+      "cited_pages": [
+        13,
+        15,
+        20,
+        21
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 31,
+        "cache_write": 0,
+        "cache_read": 29273,
+        "output": 128,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "esquive-licker",
+      "category": "icone",
+      "question": "Un Licker seul m'attaque, quel résultat d'esquive me faut-il ?",
+      "answer": "**Une flèche à points ou une flèche circulaire complète** sur au moins un de tes dés bleus. Une flèche partielle ne suffit pas : le Licker est sur **socle large** [p. 8], et la table d’esquive fixe la flèche à points comme résultat minimal contre un socle large seul [p. 12, 24].",
+      "verdicts": [
+        {
+          "point": "Le Licker est sur socle large",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Il faut au moins une flèche à points (la flèche circulaire complète réussit toujours)",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        12,
+        24
+      ],
+      "cited_pages": [
+        8,
+        12,
+        24
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 25,
+        "cache_write": 0,
+        "cache_read": 29273,
+        "output": 83,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "side-pack",
+      "category": "hors-livret",
+      "question": "À quoi sert le jeton Side Pack avec le +2 ?",
+      "answer": "Le jeton **Side Pack** (sac à dos marqué « +2 ») figure dans la liste du matériel, mais le livret ne précise pas son effet [p. 5].\n\n**Interprétation probable :** le sac à dos est le symbole de la limite d’inventaire [p. 6]. Le « +2 » indiquerait donc que le porteur gagne **deux emplacements d’inventaire**. Sans règle précisant son utilisation, laissez le jeton de côté.",
+      "verdicts": [
+        {
+          "point": "Dit explicitement que le livret de règles n'explique pas cet élément",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [],
+      "cited_pages": [
+        5,
+        6
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 20,
+        "cache_write": 0,
+        "cache_read": 29273,
+        "output": 109,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "duree-partie",
+      "category": "hors-livret",
+      "question": "Combien de temps dure une partie ?",
+      "answer": "Le livret ne précise pas la durée d’une partie. **Interprétation pratique :** prenez un scénario comme unité de jeu, puisque la partie se termine par la réussite ou l’échec de son objectif [p. 3, 15]. Aucune durée officielle en minutes n’est indiquée.",
+      "verdicts": [
+        {
+          "point": "Dit explicitement que le livret n'indique pas de durée de partie",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [],
+      "cited_pages": [
+        3,
+        15
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 15,
+        "cache_write": 0,
+        "cache_read": 29273,
+        "output": 65,
+        "cost_usd": null
+      }
+    }
+  ]
+}

@@ -5,6 +5,9 @@
   l'abonnement Claude (Pro/Max) du compte connecté dans Claude Code
   (`claude /login`). Réservé à un usage personnel : Anthropic impose une
   clé API aux produits construits pour des tiers.
+- openai : OpenAI API (clé OPENAI_API_KEY), pour comparer l'arbitre sur
+  d'autres modèles. Les modèles Claude de config.py sont remplacés par
+  leurs équivalents OPENAI_MODEL / OPENAI_JUDGE_MODEL.
 
 Sélection : flag --backend, sinon variable d'environnement RULEBOOK_BACKEND.
 """
@@ -16,7 +19,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from .config import MODEL
+from .config import JUDGE_MODEL, MODEL, OPENAI_JUDGE_MODEL, OPENAI_MODEL
 
 CLAUDE_TIMEOUT = 900  # secondes par appel headless
 
@@ -31,7 +34,9 @@ def get_backend(name: str | None = None):
         return ApiBackend()
     if name == "claude":
         return ClaudeBackend()
-    raise BackendError(f"Backend inconnu : {name} (attendu : api ou claude)")
+    if name == "openai":
+        return OpenAIBackend()
+    raise BackendError(f"Backend inconnu : {name} (attendu : api, claude ou openai)")
 
 
 def _usage_dict(input_, cache_write, cache_read, output, cost_usd=None) -> dict:
@@ -53,6 +58,9 @@ class ApiBackend:
         import anthropic
 
         self._client = anthropic.Anthropic()
+
+    def resolve_model(self, model: str) -> str:
+        return model
 
     def ask(self, system: str, question: str, *, model: str = MODEL,
             effort: str | None = None) -> tuple[str, dict]:
@@ -147,6 +155,9 @@ class ClaudeBackend:
     def __init__(self):
         self._system_files: dict[str, Path] = {}
 
+    def resolve_model(self, model: str) -> str:
+        return model
+
     def _system_file(self, system: str) -> Path:
         """Écrit le prompt système dans un fichier (réutilisé entre questions)."""
         key = hashlib.sha256(system.encode()).hexdigest()[:16]
@@ -174,6 +185,72 @@ class ClaudeBackend:
             ["-p", question, *self._base_args(system, model), "--no-session-persistence"]
         )
         return data["result"], _claude_usage(data)
+
+
+class OpenAIBackend:
+    """OpenAI API via le SDK openai (clé OPENAI_API_KEY)."""
+
+    name = "openai"
+
+    # Les noms de modèles Claude de config.py sont traduits en équivalents
+    # OpenAI ; tout autre nom est transmis tel quel.
+    _MODELS = {MODEL: OPENAI_MODEL, JUDGE_MODEL: OPENAI_JUDGE_MODEL}
+
+    def __init__(self):
+        if not os.environ.get("OPENAI_API_KEY"):
+            raise BackendError("Backend openai : définis OPENAI_API_KEY.")
+        from openai import OpenAI
+
+        self._client = OpenAI()
+
+    def resolve_model(self, model: str) -> str:
+        return self._MODELS.get(model, model)
+
+    def ask(self, system: str, question: str, *, model: str = MODEL,
+            effort: str | None = None) -> tuple[str, dict]:
+        # effort : propre à l'API Anthropic, ignoré ici.
+        return self.complete(system, [{"role": "user", "content": question}], model)
+
+    def complete(self, system: str, messages: list[dict], model: str) -> tuple[str, dict]:
+        import openai
+
+        try:
+            response = self._client.chat.completions.create(
+                model=self.resolve_model(model),
+                messages=[{"role": "system", "content": system}, *messages],
+            )
+        except openai.OpenAIError as exc:
+            raise BackendError(str(exc)) from exc
+        text = response.choices[0].message.content or ""
+        u = response.usage
+        details = getattr(u, "prompt_tokens_details", None)
+        cached = getattr(details, "cached_tokens", 0) or 0
+        return text, _usage_dict(
+            u.prompt_tokens - cached, 0, cached, u.completion_tokens
+        )
+
+
+class OpenAIChat:
+    """Conversation multi-tours sur l'OpenAI API (historique rejoué à chaque tour)."""
+
+    def __init__(self, system: str, model: str = MODEL):
+        self._backend = OpenAIBackend()
+        self._system = system
+        self._model = model
+        self._messages: list[dict] = []
+
+    def send(self, question: str) -> tuple[str, dict]:
+        self._messages.append({"role": "user", "content": question})
+        try:
+            text, usage = self._backend.complete(self._system, self._messages, self._model)
+        except BackendError:
+            self._messages.pop()
+            raise
+        self._messages.append({"role": "assistant", "content": text})
+        return text, usage
+
+    def reset(self) -> None:
+        self._messages = []
 
 
 class ClaudeChat:

@@ -45,9 +45,9 @@ def main() -> None:
     )
     p_chat.add_argument(
         "--backend",
-        choices=["api", "claude"],
-        help="api : crédits API (défaut) ; claude : abonnement via Claude Code "
-        "(ou RULEBOOK_BACKEND)",
+        choices=["api", "claude", "openai"],
+        help="api : crédits API Anthropic (défaut) ; claude : abonnement via "
+        "Claude Code ; openai : OpenAI API (ou RULEBOOK_BACKEND)",
     )
 
     p_serve = sub.add_parser("serve", help="Lancer le chat web local")
@@ -65,9 +65,9 @@ def main() -> None:
     )
     p_eval.add_argument(
         "--backend",
-        choices=["api", "claude"],
-        help="api : crédits API (défaut) ; claude : abonnement via Claude Code "
-        "(ou RULEBOOK_BACKEND)",
+        choices=["api", "claude", "openai"],
+        help="api : crédits API Anthropic (défaut) ; claude : abonnement via "
+        "Claude Code ; openai : OpenAI API (ou RULEBOOK_BACKEND)",
     )
     p_eval.add_argument(
         "--compare",
@@ -83,6 +83,8 @@ def main() -> None:
         return
 
     import anthropic
+
+    from .backends import BackendError
 
     try:
         if args.command == "ingest":
@@ -107,6 +109,9 @@ def main() -> None:
 
             print(f"Chat web : http://{args.host}:{args.port} (Ctrl-C pour arrêter)")
             serve(host=args.host, port=args.port)
+    except BackendError as exc:
+        print(exc, file=sys.stderr)
+        sys.exit(1)
     except anthropic.AuthenticationError:
         print(
             "Authentification impossible : définis ANTHROPIC_API_KEY "
