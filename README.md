@@ -81,6 +81,24 @@ Adds the original PDF to the context: the model can double-check directly
 in the rulebook when the written reference is not enough. First turn is
 more expensive (the whole PDF as input), then cached.
 
+### Benchmarks
+
+```bash
+uv run rulebook eval re2                       # full run (~$1)
+uv run rulebook eval re2 --limit 2             # smoke test
+uv run rulebook eval --compare evals/runs/A.json evals/runs/B.json
+```
+
+Each game can have a golden dataset (`games/<game>/golden.yaml`): real player
+questions with human-verified key points and expected page citations. The
+`eval` command asks each question through the same engine as the chat (one
+shot, shared prompt cache), then grades the answer in two layers: a mechanical
+check of the `[p. X]` citations, and an LLM judge (Claude Sonnet 5.5) that
+scores each key point as covered, missing or contradicted. Results land in
+`evals/runs/<timestamp>-<game>.json` with a config snapshot and token counts,
+so two runs (e.g. Opus vs Sonnet as the referee) can be compared with
+`--compare`.
+
 ## Costs (order of magnitude)
 
 With Claude Opus 5.5 ($4 / M input tokens, $20 / M output tokens):

@@ -1,0 +1,90 @@
+{
+  "game": "re2",
+  "ran_at": "2026-12-12T18:59:37.893980+00:00",
+  "config": {
+    "model": "claude-opus-5-5",
+    "judge_model": "claude-sonnet-5-5",
+    "effort": "high",
+    "questions": 2
+  },
+  "summary": {
+    "pass": 2,
+    "partial": 0,
+    "fail": 0,
+    "usage": {
+      "input": 8,
+      "cache_write": 0,
+      "cache_read": 90985,
+      "output": 1805
+    }
+  },
+  "results": [
+    {
+      "id": "actions-par-activation",
+      "category": "base",
+      "question": "Combien d'actions mon personnage peut-il faire pendant son activation ?",
+      "answer": "**Décision : jusqu'à 4 actions**, pendant la Phase d'Action de votre activation [p. 10].\n\n### Justification\n\n- **Limite** : une activation comprend trois phases dans cet ordre : Action, Réaction, Tension. La Phase d'Action permet **jusqu'à 4 actions** [p. 10, 24].\n- **Actions possibles** : Se déplacer, Ouvrir/Fermer une porte, Fouiller, Échanger, Utiliser un objet, Attaquer [p. 10]. D'autres utilisations coûtent aussi une action : cage d'escalier, dépôt dans la malle, machine à écrire, capacité *Made in Heaven* de Claire [p. 5, 17, 21].\n- **Répétition** : vous pouvez répéter la même action autant de fois que vous voulez, dans la limite de 4 au total. Par exemple, 4 déplacements sont possibles, mais pas 4 déplacements suivis de l'ouverture d'une porte [p. 10].\n\n### Précisions utiles\n\n1. **Renoncer à des actions** : c'est permis, **sauf** si vous êtes dans la même case qu'un ennemi, un cadavre ou un boss. Dans ce cas, vous devez faire vos 4 actions [p. 10].\n2. **Action ratée** : si un ennemi de votre case vous attaque et que vous ratez l'esquive, l'action n'est pas résolue, mais **elle compte quand même** dans vos 4 actions [p. 13].\n3. **Défausse gratuite** : pendant votre activation, défausser une carte de votre inventaire **ne coûte pas d'action** [p. 6].\n4. **Fin anticipée** : votre Phase d'Action peut s'arrêter avant 4 actions dans deux cas :\n   - vous tombez inconscient, et votre activation se termine immédiatement [p. 18] ;\n   - vous ratez l'esquive du résultat *Snatching Talons* d'une table de rencontre [p. 16].",
+      "verdicts": [
+        {
+          "point": "Jusqu'à 4 actions pendant la Phase d'Action",
+          "verdict": "couvert"
+        },
+        {
+          "point": "La même action peut être répétée plusieurs fois",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        10
+      ],
+      "cited_pages": [
+        5,
+        6,
+        10,
+        13,
+        16,
+        17,
+        18,
+        21,
+        24
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 4,
+        "cache_write": 0,
+        "cache_read": 45486,
+        "output": 778
+      }
+    },
+    {
+      "id": "sauter-actions-ennemi",
+      "category": "piege",
+      "question": "Je suis dans la même case qu'un zombie, est-ce que je peux renoncer à mes actions restantes ?",
+      "answer": "# Décision : non\n\nTant que vous êtes **dans la même case qu'un ennemi**, vous ne pouvez pas renoncer à vos actions restantes. Vous devez effectuer vos 4 actions [p. 10].\n\n## Règle\n\nUn personnage peut sauter une ou plusieurs actions, **sauf** s'il est dans la même case qu'un **ennemi**, un **cadavre** ou un **boss** [p. 10].\n\n## Conséquences pour vos actions restantes\n\n- **Toute action autre qu'une attaque** (déplacement, fouille, ouvrir une porte, utiliser un objet…) : le Zombie fait d'abord une attaque de base, **avant** la résolution de l'action [p. 13].\n  - **Esquive réussie** : l'action se résout normalement.\n  - **Esquive ratée** : vous subissez les effets de l'attaque, et vous pouvez ensuite repousser le Zombie dans une case adjacente. L'action **n'est pas résolue**, mais elle **compte** dans vos 4 actions [p. 12-13].\n- **Attaquer le Zombie** (par exemple au Knife, qui est universel, ou au Handgun) :\n  - **Réussite** : les ennemis de votre case n'effectuent pas de réaction immédiate.\n  - **Échec** : le Zombie riposte avec une attaque de base **impossible à esquiver** [p. 13].\n- **Défausser une carte** de votre inventaire est gratuit et ne compte pas comme une action. Cela ne déclenche donc pas d'attaque, mais cela ne remplace pas non plus une action [p. 6].\n\n## Conseils pratiques\n\n- Un **déplacement réussi** vous sort de la case. Une fois hors de la case du Zombie, vous pouvez à nouveau renoncer à vos actions restantes.\n- Si vous ratez une esquive, **repoussez le Zombie** : c'est souvent le moyen le plus simple de vous dégager [p. 12].\n- Si vous jouez **Leon**, sa capacité *Cool Under Fire* lui permet, une fois par activation, d'utiliser un objet dans cette situation sans faire de jet d'esquive [p. 6].\n\n## Cas non couvert par le livret\n\nSi aucune action légale n'est possible, le livret ne dit rien. **Interprétation** : la Phase d'Action se termine.",
+      "verdicts": [
+        {
+          "point": "Non : impossible de sauter des actions dans la même case qu'un ennemi (idem cadavre ou boss)",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        10
+      ],
+      "cited_pages": [
+        6,
+        10,
+        12,
+        13
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 4,
+        "cache_write": 0,
+        "cache_read": 45499,
+        "output": 1027
+      }
+    }
+  ]
+}

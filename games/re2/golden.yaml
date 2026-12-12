@@ -1,0 +1,137 @@
+# Golden dataset — Resident Evil 2: The Board Game.
+#
+# Chaque entrée : une question de joueur, les points clés que la réponse doit
+# contenir (vérifiés contre rules.md ; à confirmer contre le livret physique),
+# et les pages attendues dans la citation [p. X].
+# `expected_pages: []` signifie qu'aucune citation n'est exigée (question hors
+# livret). Ne jamais recopier ces questions dans edge-cases.md : on mesurerait
+# de la mémorisation, pas de la compréhension.
+
+- id: actions-par-activation
+  category: base
+  question: "Combien d'actions mon personnage peut-il faire pendant son activation ?"
+  key_points:
+    - "Jusqu'à 4 actions pendant la Phase d'Action"
+    - "La même action peut être répétée plusieurs fois"
+  expected_pages: [10]
+
+- id: sauter-actions-ennemi
+  category: piege
+  question: "Je suis dans la même case qu'un zombie, est-ce que je peux renoncer à mes actions restantes ?"
+  key_points:
+    - "Non : impossible de sauter des actions dans la même case qu'un ennemi (idem cadavre ou boss)"
+  expected_pages: [10]
+
+- id: diagonale-coin
+  category: base
+  question: "Est-ce que je peux me déplacer en diagonale ?"
+  key_points:
+    - "Oui, vers n'importe quelle case adjacente y compris en diagonale"
+    - "Mais on ne peut pas traverser un coin"
+  expected_pages: [10]
+
+- id: portes-ennemis
+  category: base
+  question: "Est-ce que les zombies peuvent ouvrir les portes ?"
+  key_points:
+    - "Non, les ennemis ne peuvent pas ouvrir les portes"
+  expected_pages: [17]
+
+- id: tir-rapide
+  category: icone
+  question: "Comment fonctionne l'icône tir rapide sur le pistolet ?"
+  key_points:
+    - "Dépenser 1 munition supplémentaire pour lancer 1 dé bleu de plus"
+    - "Ou 2 munitions supplémentaires pour 2 dés bleus de plus"
+  expected_pages: [11, 18]
+
+- id: attaque-ratee-meme-case
+  category: cas-limite
+  question: "Je rate mon attaque contre un zombie qui est dans ma case, que se passe-t-il ?"
+  key_points:
+    - "L'ennemi ciblé effectue une attaque de base"
+    - "Cette attaque ne peut pas être esquivée"
+  expected_pages: [13, 24]
+
+- id: reaction-menace
+  category: base
+  question: "Pendant la Phase de Réaction, trois ennemis sont à portée de mon personnage. Combien d'entre eux m'attaquent ?"
+  key_points:
+    - "Un seul attaque : celui au niveau de menace le plus élevé"
+    - "Les autres ne réagissent pas, ils sont considérés comme ayant contribué à l'attaque"
+  expected_pages: [12]
+
+- id: tuile-liee
+  category: base
+  question: "C'est quoi exactement une tuile liée ?"
+  key_points:
+    - "Une tuile reliée à celle du personnage actif par une ou plusieurs portes ouvertes"
+    - "Une porte fermée ne lie pas les tuiles"
+  expected_pages: [12]
+
+- id: licker-scuttler
+  category: ennemi
+  question: "Pourquoi le Licker se déplace quand je me déplace, alors que ce n'est pas son tour ?"
+  key_points:
+    - "Règle Scuttler : il effectue une réaction de déplacement à chaque action de déplacement d'un personnage sur la même tuile ou une tuile liée"
+    - "Exception : le personnage a commencé son déplacement dans la case du Licker"
+  expected_pages: [5, 19]
+
+- id: repousser-boss
+  category: piege
+  question: "Puis-je repousser le G-Mutant avec un petit impact de mon pistolet ?"
+  key_points:
+    - "Non, les boss ne peuvent pas être repoussés"
+  expected_pages: [22]
+
+- id: quitter-tuile-boss
+  category: piege
+  question: "Le combat tourne mal, est-ce que je peux fuir la tuile du boss ?"
+  key_points:
+    - "Non : un personnage sur la tuile d'un boss ne peut plus la quitter tant que le boss n'est pas tué"
+  expected_pages: [22]
+
+- id: reanimation
+  category: base
+  question: "Comment réanimer un personnage inconscient, et dans quel état revient-il ?"
+  key_points:
+    - "Un autre personnage utilise un First-Aid Spray depuis la même case ou une case adjacente"
+    - "Le personnage se relève avec son marqueur sur Caution"
+  expected_pages: [18]
+
+- id: herbes-inventaire
+  category: cas-limite
+  question: "Les herbes comptent-elles dans ma limite d'inventaire ?"
+  key_points:
+    - "Si le personnage possède une Green Herb, les herbes supplémentaires ne comptent pas dans la limite"
+  expected_pages: [18]
+
+- id: tension-impossible
+  category: cas-limite
+  question: "Je pioche une carte Tension qui fait apparaître des zombies, mais il n'en reste plus. Que faire ?"
+  key_points:
+    - "Défausser la carte"
+    - "Piocher deux cartes de plus"
+  expected_pages: [13]
+
+- id: esquive-licker
+  category: icone
+  question: "Un Licker seul m'attaque, quel résultat d'esquive me faut-il ?"
+  key_points:
+    - "Le Licker est sur socle large"
+    - "Il faut au moins une flèche à points (la flèche circulaire complète réussit toujours)"
+  expected_pages: [12, 24]
+
+- id: side-pack
+  category: hors-livret
+  question: "À quoi sert le jeton Side Pack avec le +2 ?"
+  key_points:
+    - "Dit explicitement que le livret de règles n'explique pas cet élément"
+  expected_pages: []
+
+- id: duree-partie
+  category: hors-livret
+  question: "Combien de temps dure une partie ?"
+  key_points:
+    - "Dit explicitement que le livret n'indique pas de durée de partie"
+  expected_pages: []

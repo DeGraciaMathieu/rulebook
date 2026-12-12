@@ -50,6 +50,20 @@ def main() -> None:
 
     sub.add_parser("list", help="Lister les jeux ingérés")
 
+    p_eval = sub.add_parser(
+        "eval", help="Évaluer l'arbitre contre le golden dataset d'un jeu"
+    )
+    p_eval.add_argument("game", nargs="?", help="Identifiant du jeu (voir `rulebook list`)")
+    p_eval.add_argument(
+        "--limit", type=int, help="Ne jouer que les N premières questions (test rapide)"
+    )
+    p_eval.add_argument(
+        "--compare",
+        nargs=2,
+        metavar=("RUN_A", "RUN_B"),
+        help="Comparer deux fichiers de résultats (evals/runs/*.json)",
+    )
+
     args = parser.parse_args()
 
     if args.command == "list":
@@ -67,6 +81,15 @@ def main() -> None:
             from .chat import chat
 
             chat(args.game, include_pdf=args.pdf)
+        elif args.command == "eval":
+            from .eval import compare, run_eval
+
+            if args.compare:
+                compare(*args.compare)
+            elif args.game:
+                run_eval(args.game, limit=args.limit)
+            else:
+                parser.error("eval : indiquer un jeu, ou --compare RUN_A RUN_B")
         elif args.command == "serve":
             from .web import serve
 
