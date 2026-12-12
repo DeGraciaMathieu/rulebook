@@ -1,86 +1,84 @@
 # rulebook
 
-Extrait l'intégralité des règles d'un PDF de jeu de société (texte **et**
-images/icônes), puis permet de poser des questions de règles dans un chat en
-terminal.
+Extracts the full ruleset from a board game rulebook PDF (text **and**
+images/icons), then lets you ask rules questions in a terminal chat.
 
-## Comment ça marche
+## How it works
 
-Pas de RAG ni de base vectorielle : les livrets de règles tiennent largement
-dans le contexte du modèle, et c'est ce qui rend l'outil précis.
+No RAG, no vector database: rulebooks easily fit in the model's context,
+and that is what makes the tool accurate.
 
-1. **Ingestion** (`rulebook ingest`) — le PDF est envoyé tel quel à
-   Claude Opus 5.5, qui voit chaque page comme texte + image (donc lit les
-   icônes, schémas et exemples illustrés). Deux passes :
-   - *Passe 1* : extraction exhaustive et structurée des règles en markdown,
-     avec une section dédiée aux icônes et les pages sources `[p. X]`.
-   - *Passe 2* : relecture du PDF contre l'extraction — corrections, règles
-     portées uniquement par les images, cas limites, erreurs fréquentes.
+1. **Ingestion** (`rulebook ingest`) — the PDF is sent as-is to
+   Claude Opus 5.5, which sees each page as text + image (so it reads
+   icons, diagrams and illustrated examples). Two passes:
+   - *Pass 1*: exhaustive, structured extraction of the rules in markdown,
+     with a dedicated icons section and source pages `[p. X]`.
+   - *Pass 2*: review of the PDF against the extraction — corrections,
+     rules carried only by images, edge cases, common mistakes.
 
-   Résultat dans `games/<jeu>/` : `rules.md`, `edge-cases.md`, `meta.json`.
+   Output in `games/<game>/`: `rules.md`, `edge-cases.md`, `meta.json`.
 
-2. **Chat** (`rulebook chat`) — la base de connaissances complète est chargée
-   dans le prompt système avec du *prompt caching* : la première question paie
-   le chargement, les suivantes lisent le cache (~10 % du prix). Le modèle
-   répond en arbitre, en citant la règle et sa page.
+2. **Chat** (`rulebook chat`) — the full knowledge base is loaded into the
+   system prompt with *prompt caching*: the first question pays for the
+   loading, the following ones read from the cache (~10% of the price).
+   The model answers as a referee, citing the rule and its page.
 
-## Prérequis
+## Requirements
 
-- `uv` (déjà présent sur la machine).
-- Une clé API Anthropic : `export ANTHROPIC_API_KEY=...` ou `ant auth login`.
+- `uv` (already installed on the machine).
+- An Anthropic API key: `export ANTHROPIC_API_KEY=...` or `ant auth login`.
 
 ## Usage
 
 ```bash
 cd ~/Projects/Lab/rulebook
-uv sync                                        # une fois
+uv sync                                        # once
 
-uv run rulebook ingest ~/Downloads/regles-narak.pdf --name "Les Ruines Perdues de Narak"
+uv run rulebook ingest ~/Downloads/narak-rules.pdf --name "Lost Ruins of Arnak"
 uv run rulebook list
-uv run rulebook chat les-ruines-perdues-de-narak
+uv run rulebook chat lost-ruins-of-arnak
 ```
 
-Dans le chat : `/reset` efface la conversation, `/quit` (ou Ctrl-D) quitte.
+In the chat: `/reset` clears the conversation, `/quit` (or Ctrl-D) exits.
 
-### Chat web local
+### Local web chat
 
 ```bash
 uv run rulebook serve          # http://127.0.0.1:8321
 ```
 
-Même moteur que le chat terminal, dans le navigateur : sélecteur de jeu,
-réponses en streaming avec rendu markdown, historique côté page (bouton
-« Réinitialiser »). Le serveur lit `games/` en direct — une nouvelle ingestion
-est visible au rechargement de la page, sans redémarrer.
+Same engine as the terminal chat, in the browser: game selector, streaming
+responses with markdown rendering, page-side history ("Reset" button). The
+server reads `games/` live — a new ingestion shows up on page reload,
+without restarting.
 
-### Mode vérification `--pdf`
+### `--pdf` verification mode
 
 ```bash
-uv run rulebook chat les-ruines-perdues-de-narak --pdf
+uv run rulebook chat lost-ruins-of-arnak --pdf
 ```
 
-Ajoute le PDF original au contexte : le modèle peut revérifier directement dans
-le livret quand la référence écrite ne suffit pas. Premier tour plus cher
-(tout le PDF en entrée), puis mis en cache.
+Adds the original PDF to the context: the model can double-check directly
+in the rulebook when the written reference is not enough. First turn is
+more expensive (the whole PDF as input), then cached.
 
-## Coûts (ordre de grandeur)
+## Costs (order of magnitude)
 
-Avec Claude Opus 5.5 (4 $ / M tokens en entrée, 20 $ en sortie) :
+With Claude Opus 5.5 ($4 / M input tokens, $20 / M output tokens):
 
-- Ingestion d'un livret de 30–40 pages : ≈ 1 à 2 $ (deux passes complètes).
-- Question de chat : quelques centimes (la base de règles est servie depuis le
-  cache après la première question).
+- Ingesting a 30–40 page rulebook: ≈ $1 to $2 (two full passes).
+- A chat question: a few cents (the rulebook is served from the cache
+  after the first question).
 
-Le nombre de tokens consommés est affiché après chaque appel.
+The number of tokens consumed is displayed after each call.
 
-Un repli serveur (`fallbacks: "default"`) est activé : si un classifieur de
-sûreté refuse une requête, elle est rejouée automatiquement sur un modèle de
-repli dans le même appel. Supprime `FALLBACKS` dans `rulebook/config.py` pour
-le désactiver.
+A server-side fallback (`fallbacks: "default"`) is enabled: if a safety
+classifier refuses a request, it is automatically replayed on a fallback
+model within the same call. Remove `FALLBACKS` in `rulebook/config.py` to
+disable it.
 
-## Limites
+## Limitations
 
-- PDF de 600 pages / 500 Mo maximum (limites API) — très au-delà de tout
-  livret de règles.
-- Le PDF téléversé reste stocké côté API (Files API) et est réutilisé par le
-  mode `--pdf` ; il peut être supprimé via l'API si besoin.
+- 600-page / 500 MB PDF maximum (API limits) — far beyond any rulebook.
+- The uploaded PDF stays stored on the API side (Files API) and is reused
+  by the `--pdf` mode; it can be deleted via the API if needed.
