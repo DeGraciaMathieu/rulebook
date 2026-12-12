@@ -9,10 +9,49 @@ from rich.console import Console
 from rich.live import Live
 from rich.markdown import Markdown
 
+from .backends import BackendError, ClaudeChat, get_backend
 from .config import BETAS, FALLBACKS, GAMES_DIR, META_FILE, MODEL
 from .kb import GameNotFoundError, build_system, list_games, load_game
 
 console = Console()
+
+
+def _chat_claude(meta: dict, system: str) -> None:
+    """Boucle de chat sur l'abonnement, via Claude Code headless (sans streaming)."""
+    session = ClaudeChat(system)
+    console.print(
+        f"[bold]Arbitre de règles — {meta['name']}[/bold] "
+        "[dim](abonnement Claude Code)[/dim]"
+    )
+    console.print("[dim]/reset efface la conversation, /quit quitte.[/dim]\n")
+    while True:
+        try:
+            question = console.input("[bold cyan]❯ [/bold cyan]").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            break
+        if not question:
+            continue
+        if question in ("/quit", "/exit"):
+            break
+        if question == "/reset":
+            session.reset()
+            console.print("[dim]Conversation réinitialisée.[/dim]")
+            continue
+        try:
+            with console.status("[dim]l'arbitre réfléchit…[/dim]"):
+                answer, usage = session.send(question)
+        except BackendError as exc:
+            console.print(f"[red]Erreur : {exc}[/red]")
+            continue
+        console.print(Markdown(answer))
+        cost = usage.get("cost_usd")
+        console.print(
+            f"\n[dim]tokens : {usage['input']:,} entrée "
+            f"(+{usage['cache_read']:,} en cache) / {usage['output']:,} sortie"
+            + (f" · ≈ {cost:.3f} $ couverts par l'abonnement" if cost else "")
+            + "[/dim]\n"
+        )
 
 
 def _ensure_file_id(client: anthropic.Anthropic, meta: dict, meta_path: Path) -> str:
@@ -38,7 +77,7 @@ def _ensure_file_id(client: anthropic.Anthropic, meta: dict, meta_path: Path) ->
     return uploaded.id
 
 
-def chat(slug: str, include_pdf: bool = False) -> None:
+def chat(slug: str, include_pdf: bool = False, backend_name: str | None = None) -> None:
     try:
         meta, rules, edge_cases = load_game(slug)
     except GameNotFoundError:
@@ -49,9 +88,18 @@ def chat(slug: str, include_pdf: bool = False) -> None:
         else:
             console.print("Aucun jeu ingéré. Commence par : uv run rulebook ingest <pdf>")
         sys.exit(1)
-    client = anthropic.Anthropic()
 
     system = build_system(meta, rules, edge_cases)
+
+    backend = get_backend(backend_name)
+    if backend.name == "claude":
+        if include_pdf:
+            console.print("[red]Le mode --pdf n'est pas supporté avec le backend claude.[/red]")
+            sys.exit(1)
+        _chat_claude(meta, system)
+        return
+
+    client = anthropic.Anthropic()
 
     messages: list = []
     if include_pdf:
