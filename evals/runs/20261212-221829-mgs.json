@@ -1,0 +1,600 @@
+{
+  "game": "mgs",
+  "ran_at": "2026-12-12T21:18:29.847370+00:00",
+  "config": {
+    "model": "claude-opus-5-5",
+    "judge_model": "claude-sonnet-5-5",
+    "effort": "high",
+    "backend": "api",
+    "questions": 15
+  },
+  "summary": {
+    "pass": 13,
+    "partial": 2,
+    "fail": 0,
+    "usage": {
+      "input": 60,
+      "cache_write": 654064,
+      "cache_read": 0,
+      "output": 14837
+    },
+    "cost_usd": null
+  },
+  "results": [
+    {
+      "id": "nombre-actions-par-tour",
+      "category": "base",
+      "question": "J'ai combien d'actions à mon tour, et est-ce que je peux faire deux fois la même ?",
+      "answer": "**Décision : tu as 4 actions par tour, et oui, tu peux faire plusieurs fois la même action, en payant son coût à chaque fois.**\n\n**Nombre d'actions**\n- Chaque joueur dispose de **4 actions par tour**. Tu effectues une action en posant le nombre requis de jetons Action sur l'emplacement correspondant [p. 8].\n- Au début de chaque manche, tu récupères tes 4 jetons Action [p. 13].\n- Tu n'es pas obligé de tous les utiliser [p. 13].\n\n**Répéter une action**\n- Tu peux effectuer plusieurs fois la même action, en payant son coût à chaque fois [p. 8, p. 13]. Exemple du livret : Meryl dépense 3 actions en Dash, puis 1 en Sneak [p. 12].\n\n**À garder en tête**\n- **Toutes les actions ne coûtent pas 1 jeton.** Le coût figure dans le cercle rouge numéroté à côté de l'action [p. 8]. Par exemple, Combo Attack coûte 2, tout comme Silent Takedown (Snake) et Gain Disguise (Meryl) [p. 8, 10, 11]. Avec 4 jetons, tu peux donc faire au maximum deux Combo Attack.\n- **Les jetons Focus ne coûtent aucune action** à l'utilisation [p. 10]. Un déplacement obtenu par Focus est donc gratuit, comme le Focus « −dé / déplacement » de Snake [p. 12]. En revanche, **réactiver** un Focus demande l'action Focus, qui se paie en jetons Action [p. 8, p. 10].\n- **Meryl** peut passer à 5 actions ce tour-là grâce à son Focus « + jeton Action » [p. 11].\n- **Répéter une action bruyante augmente le bruit.** Au test de bruit, tu lances 1 dé blanc par jeton Action posé sur une action bruyante, s'il y a un Garde dans ta zone [p. 9]. Trois Dash donnent donc 3 dés [p. 12].",
+      "verdicts": [
+        {
+          "point": "Un joueur dispose de 4 actions par tour.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Une action s'effectue en plaçant le nombre requis de jetons Action sur l'emplacement de l'action.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "On peut répéter une même action, en payant son coût à chaque fois.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Un joueur n'est pas obligé d'utiliser tous ses jetons Action.",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        8,
+        13
+      ],
+      "cited_pages": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 4,
+        "cache_write": 43600,
+        "cache_read": 0,
+        "output": 824,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "preparation-pioche-guard-order",
+      "category": "base",
+      "question": "En début de mission d'infiltration, on prépare comment la pioche des ordres des Gardes ?",
+      "answer": "**Décision :** mélangez **séparément** les cartes Guard Order bleues et rouges, puis posez la pile **bleue par-dessus la rouge**. Ce paquet forme la pioche Guard Order, que vous placez sur l'emplacement « GUARD ORDER DECK ▲ » du plateau des Gardes.\n\n**Règle (mise en place d'un Sneaking Stage) [p. 7] :**\n1. **Plateau des Gardes** : placez-le près du plan (étape 5).\n2. **Composition** : prenez les cartes bleues et rouges **selon la définition donnée dans la mise en place du stage**. La fiche du stage indique les cartes à utiliser.\n3. **Mélange** : mélangez chaque couleur à part.\n4. **Empilement** : posez les bleues au-dessus des rouges, puis placez la pioche sur son emplacement du plateau des Gardes (étape 6).\n5. **Pioche Guard Reaction** : mélangez-la et placez-la sur l'emplacement « GUARD REACTION DECK » (étape 7).\n\n**À savoir :**\n- **Carte Game Over** : cette pioche sert de chronomètre. Si la carte Game Over est révélée à n'importe quel moment, la partie est perdue immédiatement [p. 13]. Le livret ne précise ni le nombre de ces cartes ni leur place dans la pioche. Suivez donc strictement la fiche du stage.\n- **Règles du stage** : en cas de contradiction, les instructions particulières du stage priment sur les règles standard [p. 5].",
+      "verdicts": [
+        {
+          "point": "Les cartes Guard Order bleues et rouges sont mélangées séparément, selon la définition de la mise en place du stage.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Les cartes bleues sont empilées au-dessus des rouges pour former la pioche Guard Order.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "La pioche est placée sur l'emplacement prévu du Guard Dashboard.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "La pioche Guard Reaction est mélangée et placée sur son propre emplacement du Guard Dashboard.",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        7
+      ],
+      "cited_pages": [
+        5,
+        7,
+        13
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 4,
+        "cache_write": 43598,
+        "cache_read": 0,
+        "output": 677,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "jet-attaque-garde-contre-joueur",
+      "category": "base",
+      "question": "Quand un Garde m'attaque, qui lance les dés et combien ?",
+      "answer": "**Décision :** c'est **vous, le joueur attaqué**, qui lancez les dés : **2 dés noirs**, comme indiqué sur le plateau des Gardes.\n\n**Justification**\n- **Qui lance :** lors d'une attaque de Garde, « c'est **le joueur attaqué** qui lance les dés indiqués sur le Guard Dashboard, soit **2 dés noirs** » [p. 10]. La procédure détaillée le confirme [p. 17].\n- **Résolution :** chaque dé dont le résultat est **supérieur ou égal à votre Défense** (3 pour les personnages) vous inflige 1 dégât [p. 10, p. 17]. Si vos dégâts atteignent ou dépassent votre Santé (4), vous êtes **KIA** et le stage est perdu [p. 17].\n- **Exemple du livret :** Snake lance 2 dés noirs contre sa Défense de 3. Un seul dé atteint 3 ou plus, il subit donc 1 dégât [p. 17].\n\n**Ce que ça vous permet**\n- Comme c'est vous qui lancez, vous pouvez utiliser vos **jetons Focus** qui agissent sur les dés, puisqu'ils servent aussi « pour un ennemi qui cible votre figurine » [p. 10].\n  - Dans l'exemple de la p. 19, Meryl fait passer un dé de 3 à 2 avec son Focus « +/−1 », ce qui évite 1 dégât.\n  - Le Focus « −1 dé noir » de Gray Fox réduit l'attaque à **1 seul dé** [p. 11].\n\n**À savoir aussi**\n- Un Garde n'attaque que **pendant la phase ennemie**, ou quand vous lui **sautez par-dessus**. Dans ce dernier cas, chaque Garde survolé attaque, sans besoin de ligne de vue [p. 8, p. 10].\n- En Boss Stage, le principe est le même : le joueur lance les dés indiqués sur le plateau du Boss, plus d'éventuels dés additionnels [p. 10].",
+      "verdicts": [
+        {
+          "point": "C'est le joueur attaqué qui lance les dés de l'attaque d'un Garde.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "L'attaque d'un Garde se fait avec 2 dés noirs, indiqués sur le Guard Dashboard.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Chaque résultat supérieur ou égal à la Défense du joueur lui inflige 1 dégât.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Les Gardes n'attaquent les joueurs que pendant la phase ennemie ou quand un joueur leur saute par-dessus.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Le joueur ciblé peut utiliser ses jetons Focus qui agissent sur les dés lors de cette attaque.",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        10,
+        17
+      ],
+      "cited_pages": [
+        10,
+        11,
+        17
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 4,
+        "cache_write": 43590,
+        "cache_read": 0,
+        "output": 851,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "conditions-echec-stage",
+      "category": "base",
+      "question": "Dans quels cas est-ce qu'on perd la mission ?",
+      "answer": "## Décision\n\nVous perdez le stage dès que l'une de ces trois conditions se réalise [p. 5] :\n\n1. **Un joueur est tué (KIA)**.\n2. **La carte Game Over est révélée** dans la pioche Guard Order : vous avez manqué de temps.\n3. **Une condition d'échec propre au stage** se réalise. Elle est indiquée sur la fiche du stage.\n\nLe jeu est coopératif : si un seul joueur échoue, toute l'équipe échoue.\n\n## Détail et justification\n\n### 1. Joueur KIA\n- Un joueur dont les dégâts sont **supérieurs ou égaux à sa Santé** est KIA, et le stage est perdu [p. 10, p. 17].\n- La Santé est la case rouge du plateau joueur, soit **4** selon l'exemple de Meryl [p. 19].\n- Les dégâts peuvent venir de plusieurs sources :\n  - les attaques de Gardes pendant la phase ennemie [p. 17] ;\n  - les attaques déclenchées quand vous sautez par-dessus des ennemis : chaque ennemi survolé attaque, sans besoin de ligne de vue [p. 8] ;\n  - les attaques de Boss [p. 10] ;\n  - les dégâts sans attaquant, comme les explosifs ou l'environnement [p. 10].\n\n### 2. Carte Game Over (Sneaking Stage)\n- « Si la carte Game Over est révélée, **à quelque moment que ce soit**, la partie s'arrête immédiatement » [p. 13].\n- Elle peut sortir lors de la pioche normale de la phase ennemie. D'autres effets révèlent aussi des cartes de la pioche, et peuvent donc la faire sortir plus tôt :\n  - **Lost Contact** : chaque groupe de 3 jetons Dead Guard sur le plan fait révéler une carte [p. 13] ;\n  - **une apparition de Garde impossible** (aucune case libre, ou plus de figurine en réserve) fait aussi révéler une carte [p. 13].\n- *Interprétation :* le livret ne cite pas explicitement ces deux cas comme causes de défaite. Mais la formule « à quelque moment que ce soit » les couvre logiquement.\n\n### 3. Condition propre au stage\n- Chaque stage peut ajouter ses propres conditions d'échec. Les règles spéciales du stage **priment** sur les règles standard [p. 5].\n\n## Précisions importantes\n- **L'échec l'emporte même au dernier moment.** Si un joueur meurt pendant l'action qui accomplit votre dernier objectif, c'est quand même un échec [p. 5].\n- **En Boss Stage**, il n'y a pas de pioche Guard Order, donc pas de carte Game Over [p. 7]. On perd par KIA ou par une condition propre au stage. La partie continue tant que ni les joueurs ni le Boss ne sont vaincus [p. 13].\n- **Récompenses en cas d'échec :** le livret ne le précise pas. *Interprétation :* les cartes Équipement débloquées viennent de la section « Stage Cleared » [p. 5], donc un échec ne rapporte rien.",
+      "verdicts": [
+        {
+          "point": "Le stage est perdu si un joueur est Killed in Action (KIA).",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Le stage est perdu si les joueurs manquent de temps, ce qui révèle la carte Game Over de la pioche Guard Order.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Le stage est perdu si une condition d'échec propre au stage se réalise.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Ces conditions d'échec s'appliquent même au cours de l'action qui accomplit le dernier objectif.",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        5
+      ],
+      "cited_pages": [
+        5,
+        7,
+        8,
+        10,
+        13,
+        17,
+        19
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 4,
+        "cache_write": 43587,
+        "cache_read": 0,
+        "output": 1293,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "limite-cartes-system-otacon",
+      "category": "base",
+      "question": "Otacon peut garder combien de cartes System devant lui ?",
+      "answer": "**Décision : 3 cartes System au maximum.**\n\n**Règle** : Otacon peut avoir **au maximum 3 cartes System** à côté de son plateau. S'il pioche une 4ᵉ carte (action System Search), il doit en remettre une **au-dessus ou en dessous** du deck System, au choix [p. 11].\n\n**Précisions utiles :**\n- **Quelle carte remettre ?** Le livret ne le précise pas. **Interprétation :** il peut remettre n'importe laquelle des 4, y compris celle qu'il vient de piocher.\n- **Attention à la déconnexion.** Si Otacon s'éloigne du Terminal piraté, ou si un effet le déconnecte, il défausse tous les dés posés sur ses cartes System. Ensuite, **toutes ses cartes System** retournent au-dessus ou en dessous du deck, dans l'ordre de son choix. Cela inclut celles qui ne portaient aucun dé. Il repart alors de zéro [p. 11].\n- **Après résolution d'une carte.** Une fois l'effet appliqué, on retire les dés de la carte et on la remet **sous** le deck System. Cela libère une place parmi les 3 [p. 11].",
+      "verdicts": [
+        {
+          "point": "System Search coûte 1 action et permet de piocher 1 carte System, sur un Terminal piraté ou à côté de l'un d'eux.",
+          "verdict": "absent"
+        },
+        {
+          "point": "Otacon peut avoir au maximum 3 cartes System à côté de son plateau.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "S'il en pioche une 4e, il en remet une au-dessus ou en dessous du deck System.",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        11
+      ],
+      "cited_pages": [
+        11
+      ],
+      "citation_ok": true,
+      "status": "partial",
+      "usage": {
+        "input": 4,
+        "cache_write": 43586,
+        "cache_read": 0,
+        "output": 501,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "test-bruit-sans-garde-dans-zone",
+      "category": "piege",
+      "question": "J'ai fait deux Dash, mais il n'y a aucun Garde dans ma zone : je dois quand même lancer des dés pour le bruit ?",
+      "answer": "**Décision : non, pas de test de bruit.** Sans Garde dans votre zone à la fin de votre tour, vous ne lancez aucun dé pour vos deux Dash.\n\n**Justification**\n\nLa règle détaillée du test de bruit [p. 9] dit : « À la fin du tour de chaque joueur, **s'il y a un Garde dans sa zone**, il lance 1 dé blanc par jeton Action posé sur ses actions bruyantes. »\n\nLe rappel de la phase des joueurs [p. 13] et le résumé de la dernière page [p. 20] omettent cette condition. **C'est la version détaillée de la p. 9 qui fait foi.**\n\n**Précisions utiles**\n\n- **Moment de la vérification** : on regarde la zone où vous vous trouvez **à la fin de votre tour**, puisque c'est à ce moment que se fait le test [p. 9]. Si un Garde avait été dans votre zone, vous auriez lancé **2 dés blancs**, un par jeton posé sur Dash.\n- **Les caméras ne comptent pas** : la condition vise un **Garde**. Une caméra ou un Laser Sensor dans votre zone ne déclenche pas le test.\n- **La ligne de vue reste vérifiée** : l'absence de test de bruit ne vous protège pas du reste. Si un Dash vous a fait commencer, traverser ou finir votre déplacement dans la ligne de vue d'une caméra ou d'un Garde, vous placez quand même votre « ! » sous votre figurine à la fin du déplacement [p. 9-10].",
+      "verdicts": [
+        {
+          "point": "Le test de bruit n'a lieu que s'il y a un Garde dans la zone du joueur.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Le test de bruit se fait à la fin du tour du joueur.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "On lance 1 dé blanc par jeton Action posé sur des actions bruyantes.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Si au moins un « ! » sort, le joueur attire l'attention sur sa case actuelle.",
+          "verdict": "absent"
+        }
+      ],
+      "expected_pages": [
+        9
+      ],
+      "cited_pages": [
+        9,
+        10,
+        13,
+        20
+      ],
+      "citation_ok": true,
+      "status": "partial",
+      "usage": {
+        "input": 4,
+        "cache_write": 43617,
+        "cache_read": 0,
+        "output": 726,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "point-interrogation-zone-sans-joueur",
+      "category": "piege",
+      "question": "Si je laisse mon jeton « ? » dans une zone puis que j'en sors, les Gardes de cette zone vont venir voir ?",
+      "answer": "# Décision : non, tant que la zone n'est pas active\n\nUn jeton « ? » laissé seul dans une zone n'attire aucun Garde, car cette zone n'est pas active. Ses Gardes ne s'activent donc pas pendant la phase ennemie.\n\n## Justification\n\n- **Définition de la zone active** : une zone est active si elle contient au moins une figurine de joueur ou un jeton Attention face « ! » (Alerted). Un « ? » seul ne suffit pas à la rendre active [p. 6, p. 13].\n- **Activation des Gardes (section III)** : on active uniquement « les Gardes de toutes les zones actives » [p. 14]. Les Gardes d'une zone inactive ne bougent pas, et ne peuvent donc pas passer en mode Investigate pour aller vers votre « ? ».\n- **Section I** : Waken Guard, Radio-In et Stay Alert ne s'appliquent eux aussi qu'aux zones actives [p. 13].\n\n## Ce qui peut réveiller votre leurre\n\n1. **Un autre joueur entre ou reste dans la zone**, ou bien un « ! » s'y trouve. La zone redevient active. Le Garde le plus proche du « ? » (ou ceux à égalité) passe alors en mode Investigate et s'en approche, jusqu'au nombre BLEU [p. 14, p. 16].\n2. **Un « ! » dans la zone**, le vôtre ou celui d'un allié. La zone est active, mais ses Gardes passent alors en mode Alert et vont vers ce « ! », pas vers votre « ? » [p. 14].\n\n## Attention : votre « ? » peut vous suivre\n\nLe jeton Attention est unique, et il se déplace chaque fois que vous attirez l'attention ailleurs [p. 9]. Votre leurre est alors perdu. Cela arrive dans trois cas :\n- un « ! » sur un dé blanc, au test de bruit ou lors d'une attaque ;\n- un Knock ;\n- un Stay Alert, qui déplace votre « ? » sous votre figurine [p. 13].\n\nSi vous êtes repéré, le jeton est retourné face « ! » et placé sous vous [p. 9, p. 18].\n\nEn résumé, un leurre « ? » ne fonctionne que si quelqu'un, ou un « ! », maintient sa zone active.",
+      "verdicts": [
+        {
+          "point": "Une zone est active si elle contient au moins une figurine de joueur ou le jeton Attention face « ! » d'un joueur.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Un jeton face « ? » ne suffit pas à rendre une zone active.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "En section III de la carte Guard Order, seuls les Gardes des zones actives sont activés.",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        6,
+        13,
+        14
+      ],
+      "cited_pages": [
+        9,
+        13,
+        14
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 4,
+        "cache_write": 43612,
+        "cache_read": 0,
+        "output": 1213,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "reveil-garde-assomme",
+      "category": "piege",
+      "question": "On vient d'assommer un Garde : il se relève dès le prochain Waken Guard ?",
+      "answer": "**Non.** Un Garde qui vient d'être assommé ne se relève qu'au **deuxième** Waken Guard résolu dans sa zone, à condition que cette zone soit **active** à chaque fois.\n\n**Déroulement**\n\n1. **Au KO** : la figurine est remplacée par un jeton KO Guard **face 2 étoiles** [p. 10].\n2. **Premier Waken Guard** : le jeton passe sur sa **face 1 étoile**. Le Garde reste au sol [p. 13].\n3. **Deuxième Waken Guard** : le jeton face 1 étoile est retiré et un Garde apparaît à sa place [p. 13].\n\nUn même Waken ne peut pas faire les deux étapes d'un coup. La carte fait d'abord apparaître les Gardes des jetons déjà face 1 étoile, et **ensuite** seulement retourne les jetons 2 étoiles [p. 13]. Le grand exemple de la p. 18 le confirme : le jeton 2 étoiles passe sur 1 étoile et ne se relève pas.\n\n**Points à ne pas oublier**\n\n- **Waken Guard n'a pas lieu à chaque manche.** Il ne se déclenche que si la carte Guard Order piochée l'indique en section I [p. 13].\n- **Seules les zones actives sont concernées**, c'est-à-dire celles qui contiennent une figurine de joueur ou un jeton « ! » [p. 6, p. 13]. Un Garde assommé dans une zone inactive reste au sol tant qu'elle n'est pas réactivée.\n- **Orientation au réveil** : les joueurs orientent librement le Garde, mais jamais face à un obstacle (mur, porte verrouillée) [p. 13].\n  - *Interprétation* : si la case porte un chevron, celui-ci impose l'orientation, car c'est la règle la plus spécifique.\n- **Le Garde réveillé n'a aucun dégât.** *Interprétation* : c'est une nouvelle figurine qui est placée.\n- **En attendant, vous ne pouvez pas l'achever.** Un Garde assommé ne peut pas être attaqué et ignore les dégâts des cartes Équipement [p. 10]. Vous pouvez seulement le déplacer avec **Drag Body**, une action bruyante [p. 8], par exemple pour le cacher des caméras et des autres Gardes.\n- **Il ne compte plus dans le Guard Count.** Un Radio-In peut donc envoyer un renfort entre-temps [p. 13].",
+      "verdicts": [
+        {
+          "point": "Un Garde assommé est remplacé par un jeton KO Guard face 2 étoiles.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Waken Guard remplace d'abord chaque jeton KO Guard face 1 étoile par un Garde.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Ensuite seulement, Waken Guard retourne les jetons KO Guard face 2 étoiles sur leur face 1 étoile.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Waken Guard ne s'applique qu'aux zones actives.",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        10,
+        13
+      ],
+      "cited_pages": [
+        8,
+        10,
+        13
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 4,
+        "cache_write": 43596,
+        "cache_read": 0,
+        "output": 1120,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "saute-mouton-par-dessus-deux-gardes",
+      "category": "cas-limite",
+      "question": "Je passe par-dessus deux Gardes collés l'un à l'autre : ça me coûte combien de déplacement et qu'est-ce qui se passe ?",
+      "answer": "## Décision\n\nLe saut **coûte 1 seule case** de déplacement, quel que soit le nombre de Gardes survolés. Il a deux conséquences :\n1. **Chacun des deux Gardes t'attaque**, donc tu subis 2 attaques.\n2. **Ton jeton « ! » est placé sous ta figurine** une fois ton déplacement terminé.\n\n## Justification\n\n**Coût du déplacement** [p. 8] : une figurine qui entre dans une case occupée passe par-dessus. Sauter par-dessus n'importe quel nombre de figurines adjacentes compte pour **1 case**.\n\n**Conséquences** [p. 8] : un joueur qui saute par-dessus un ou plusieurs ennemis place son « ! » sous sa figurine **après** avoir terminé son mouvement, et **chaque ennemi survolé l'attaque**. Ces attaques **ne nécessitent pas de ligne de vue**, puisque le Garde frappe au moment où tu lui passes par-dessus. C'est d'ailleurs l'exemple illustré du livret : Snake saute deux Gardes alignés.\n\n**Résolution de chaque attaque** [p. 10, p. 17] :\n- C'est **toi qui lances** les dés du Garde : **2 dés noirs** par attaque, soit 4 dés au total.\n- Chaque résultat **supérieur ou égal à ta Défense (3)** t'inflige 1 dégât.\n- Si tes dégâts atteignent ta Santé (4), tu es **KIA** et le stage est perdu.\n- Comme c'est toi qui lances, tu peux utiliser tes **jetons Focus** qui agissent sur les dés [p. 10]. Par exemple, Gray Fox peut retirer 1 dé noir, et Meryl peut faire −1 sur un dé.\n\n## Précisions\n\n- **Case d'arrivée** : elle doit être libre, car deux figurines ne peuvent jamais partager une case [p. 8]. Si elle est occupée ou derrière un mur, le saut est impossible. *(Interprétation, par analogie avec la règle des Gardes [p. 15].)*\n- **Moment des attaques** : le livret ne fixe que le moment du « ! » (après le mouvement). *Interprétation :* on résout les deux attaques au même moment, après le déplacement complet.\n- **Ce saut est une exception** : c'est le seul cas où des Gardes attaquent pendant la phase des joueurs [p. 10].\n- **Sauter par-dessus un allié** est permis et ne déclenche aucune attaque. Seuls les ennemis survolés attaquent [p. 8].\n\nEn résumé, c'est un raccourci rapide mais coûteux : 4 dés noirs contre toi et un « ! » qui rend la zone active pour la phase ennemie.",
+      "verdicts": [
+        {
+          "point": "Sauter par-dessus n'importe quel nombre de figurines adjacentes compte comme 1 seule case de déplacement.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Chaque ennemi survolé attaque le joueur.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Ces attaques ne nécessitent pas de ligne de vue.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Le joueur place son « ! » sous sa figurine après avoir terminé son mouvement.",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        8
+      ],
+      "cited_pages": [
+        8,
+        10,
+        15
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 4,
+        "cache_write": 43619,
+        "cache_read": 0,
+        "output": 1216,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "garde-blesse-non-neutralise-fin-tour",
+      "category": "cas-limite",
+      "question": "J'ai touché un Garde sans l'assommer ni le tuer, et je n'ai plus d'actions : il se passe quelque chose alors qu'il ne me voit pas ?",
+      "answer": "**Oui : à la fin de votre tour, vous placez votre jeton Attention face « ! » sous votre figurine, même si le Garde n'a pas de ligne de vue sur vous.**\n\n**Règle [p. 10]** : si un joueur inflige des dégâts à un Garde sans l'assommer ni le vaincre avant la fin de son tour, l'ennemi est alerté. Le joueur place son « ! » sous sa figurine à la fin de son tour. Le livret précise qu'un ennemi peut être alerté même sans LOS sur le joueur.\n\n**Précisions utiles :**\n- **Un coéquipier ne peut pas vous sauver.** Le Garde devait tomber avant la fin de **votre** tour. Si un autre joueur l'achève ensuite, votre « ! » reste posé.\n- **Si votre « ? » est déjà sur le plan ailleurs**, vous le retournez face « ! » et le déplacez sous votre figurine [p. 9, illustration p. 18].\n- **Conséquences en phase ennemie :**\n  - votre zone devient active [p. 6, p. 13] ;\n  - les Gardes de cette zone passent en mode Alert et se dirigent vers votre « ! » en utilisant le nombre ROUGE de la carte Guard Order [p. 14, p. 16].\n- **Dégâts mixtes** (par exemple 1 dégât normal et 1 dégât KO sur un Garde de Santé 2) : le livret ne dit pas si on les additionne. **Interprétation** : les deux compteurs sont séparés. Le Garde n'est alors ni tué ni assommé, et la règle ci-dessus s'applique.\n- **Test de bruit** : il a lieu normalement à la fin de votre tour si vous avez effectué des actions bruyantes et qu'un Garde est dans votre zone [p. 9]. Votre « ! » étant déjà posé, un « ! » obtenu au dé ne fera que le déplacer dans votre case sans changer sa face.",
+      "verdicts": [
+        {
+          "point": "Si un joueur inflige des dégâts à un Garde sans l'assommer ni le vaincre avant la fin de son tour, l'ennemi est alerté.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Le joueur place alors son « ! » sous sa figurine à la fin de son tour.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Un ennemi peut être alerté même s'il n'a pas de ligne de vue sur le joueur.",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        10
+      ],
+      "cited_pages": [
+        9,
+        10
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 4,
+        "cache_write": 43626,
+        "cache_read": 0,
+        "output": 968,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "apparition-garde-impossible",
+      "category": "cas-limite",
+      "question": "Un Radio-In demande un renfort, mais toutes les figurines de Garde sont déjà sur le plan : on fait quoi ?",
+      "answer": "**Décision :** pour chaque Garde qui ne peut pas apparaître faute de figurine, vous révélez la carte du dessus de la pioche Guard Order et vous la placez sous la pioche. Si cette carte est la carte Game Over, la partie est perdue immédiatement.\n\n**Justification**\n\n- **Apparition impossible [p. 13]** : s'il ne reste **aucune figurine de Garde dans la réserve**, ou s'il n'existe aucune case éligible, on ne place pas de Garde. À la place, on prend la carte du dessus de la pioche Guard Order, on la révèle et on la place sous la pioche.\n- **Un Garde à la fois [p. 13]** : les apparitions multiples se résolvent une par une. Si le Radio-In réclame 3 renforts et qu'il ne reste aucune figurine, vous révélez **3 cartes**, une par Garde manquant.\n- **Game Over [p. 13]** : « si la carte Game Over est révélée, à quelque moment que ce soit, la partie s'arrête immédiatement ». Une révélation provoquée par une apparition impossible compte donc. Les joueurs ont manqué de temps et le stage est perdu.\n\n**Précisions utiles**\n\n- **Le manque est fréquent** : le jeu ne contient que 12 figurines de Garde [p. 3]. De plus, les jetons KO Guard et Dead Guard ne comptent pas dans le Guard Count [p. 13]. Assommer ou tuer des Gardes génère donc des demandes de renfort, alors que leurs figurines ne sont pas forcément revenues dans la réserve.\n- **Le chrono accélère** : chaque renfort impossible fait défiler la pioche Guard Order et rapproche la carte Game Over, comme le fait Lost Contact avec les groupes de 3 Dead Guards [p. 13].",
+      "verdicts": [
+        {
+          "point": "S'il ne reste aucune figurine de Garde dans la réserve, ou si aucune case n'est éligible, on révèle la carte du dessus de la pioche Guard Order et on la place sous la pioche.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Si plusieurs Gardes doivent apparaître, on les place un par un.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Si la carte Game Over est révélée, à quelque moment que ce soit, la partie s'arrête immédiatement et les joueurs échouent.",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        13
+      ],
+      "cited_pages": [
+        3,
+        13
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 4,
+        "cache_write": 43611,
+        "cache_read": 0,
+        "output": 913,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "icone-double-fleche-courbe-plan",
+      "category": "icone",
+      "question": "Les deux petites flèches courbes blanches imprimées sur certaines cases du plan, elles servent à quoi ?",
+      "answer": "# Les doubles flèches courbes (⟲⟳) : points de patrouille\n\nCe sont des **points de patrouille**. Un Garde qui **termine son déplacement** sur cette icône change de direction : il « cherche un nouveau chemin ». S'il ne fait que passer dessus, elle n'a aucun effet.\n\n## Fonctionnement en mode Patrol [p. 17]\n\n- **Le Garde passe sur l'icône avec du déplacement restant** : on ignore l'icône. Il ne pivote pas et continue tout droit.\n- **Le Garde s'arrête sur l'icône, déplacement épuisé, sans ligne de vue sur un joueur** : il cherche un nouveau chemin.\n- **Un jeton Porte verrouillée recouvre l'icône** : les Gardes l'ignorent.\n\n## « Chercher un nouveau chemin » [p. 15]\n\n1. Le Garde tourne à gauche ou à droite pour faire face à une direction offrant **au moins 1 case inoccupée**.\n2. Si les deux côtés sont possibles, il tourne dans le sens de la **flèche ↰/↱ de la carte Guard Order** active (section III).\n3. Si aucun côté n'est possible, il continue de tourner dans le sens de cette flèche jusqu'à trouver un chemin praticable.\n4. S'il fait un tour complet (360°) sans trouver de chemin, il termine son activation.\n\nLe Garde ne se déplace pas de nouveau à ce moment-là. Il s'oriente seulement pour sa prochaine patrouille.\n\n## À ne pas confondre\n\n- **Le chevron simple (›)** imprimé sur le plan agit **dès que le Garde passe dessus**, quel que soit son déplacement restant. Le Garde pivote dans la direction indiquée, puis continue s'il lui reste du mouvement. Le chevron fixe aussi l'orientation d'un Garde qui apparaît sur cette case [p. 13, p. 17].\n- **Les flèches en boucle entre une caméra verte et une caméra orange** figurent sur les cartes Guard Order, pas sur le plan. Elles indiquent qu'il faut retourner le jeton Camera Facing [p. 14].\n\n**Erreur fréquente :** faire pivoter un Garde dès qu'il traverse une case ⟲⟳. L'icône n'agit qu'**en fin de mouvement** [p. 17].",
+      "verdicts": [
+        {
+          "point": "Un Garde en Patrol qui termine son déplacement sur cette icône, sans ligne de vue sur un joueur, cherche un nouveau chemin.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Si le Garde passe sur cette icône avec du déplacement restant, on l'ignore et il ne pivote pas.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Un jeton Porte verrouillée recouvre l'icône de sa case, et les Gardes l'ignorent alors.",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        15,
+        17
+      ],
+      "cited_pages": [
+        14,
+        15,
+        17
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 4,
+        "cache_write": 43605,
+        "cache_read": 0,
+        "output": 1356,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "icone-point-exclamation-sur-de",
+      "category": "icone",
+      "question": "Mon dé blanc affiche un « ! » rouge : est-ce que je peux le transformer avec mon jeton Focus +2 ?",
+      "answer": "## Réponse : non\n\nLe « ! » d'un dé blanc **ne peut pas être modifié** par un jeton Focus +2, ni par aucun autre jeton +/−.\n\n## Justification\n\nLe livret est explicite : le « ! » **n'est pas un nombre** et ne peut pas être modifié par les jetons Focus +/−. Il peut en revanche être **relancé** par un jeton Focus de relance [p. 10].\n\n## Ce que vous pouvez faire\n\n- **Le relancer avec un Focus de relance**, si vous en avez un pour les dés blancs. Seul **Snake** en possède un : son jeton « relancer 1 dé quelconque » [p. 10]. Le jeton de relance d'Otacon ne s'applique qu'aux **dés noirs** [p. 11]. Meryl et Gray Fox n'ont pas de jeton de relance.\n- **Snake** peut aussi utiliser son Focus « −dé », **avant le jet**, pour lancer un dé blanc de moins et réduire ainsi le risque de « ! » [p. 10]. Le moment d'utilisation (avant le jet) est une interprétation.\n\n## Conséquences du « ! » s'il reste\n\n- **Il attire l'attention sur votre case.** Si votre jeton Attention n'est pas sur le plan, posez-le sous votre figurine face « ? ». S'il est déjà sur le plan, déplacez-le sous vous **sans changer sa face** [p. 9].\n- **En attaque, il n'inflige pas de dégât.** N'étant pas un nombre, il ne peut pas être supérieur ou égal à la Défense de la cible. *(Interprétation)*\n\n## Point non couvert : la relance annule-t-elle l'attention ?\n\nLe livret ne dit pas si un « ! » relancé déclenche quand même l'attention. **Interprétation :** c'est le résultat final, après relance, qui compte. Sinon, la permission de relancer un « ! » n'aurait guère d'intérêt, notamment pendant le test de bruit.",
+      "verdicts": [
+        {
+          "point": "Le « ! » d'un dé n'est pas un nombre et ne peut pas être modifié par les jetons Focus +/−.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Le « ! » peut être relancé par un jeton Focus de relance.",
+          "verdict": "couvert"
+        },
+        {
+          "point": "Obtenir au moins un « ! » sur un jet de dés blancs fait attirer l'attention sur sa case, y compris en attaque.",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [
+        9,
+        10
+      ],
+      "cited_pages": [
+        9,
+        10,
+        11
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 4,
+        "cache_write": 43612,
+        "cache_read": 0,
+        "output": 1144,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "repartition-faces-des",
+      "category": "hors-livret",
+      "question": "Sur un dé blanc, il y a combien de faces « ! » et quelles valeurs ?",
+      "answer": "**Décision : le livret ne le précise pas.** Il ne donne ni le nombre de faces « ! » du dé blanc ni les valeurs de ses autres faces. Le plus simple est de regarder un dé blanc de la boîte : la répartition y est directement visible.\n\n**Ce que le livret établit sur le dé blanc :**\n- **Apparence** : dé blanc à **points rouges**, avec **au moins une face « ! »** rouge [p. 4, p. 12]. Le nombre exact de faces « ! » n'est pas indiqué.\n- **Effet du « ! »** : dès qu'au moins un « ! » sort sur un jet de dés blancs, le joueur **attire l'attention** sur sa case. Cela vaut pour tout jet de dés blancs : test de bruit, Hand-to-Hand, Combo Attack, dé ajouté par un Focus, etc. [p. 9].\n- **Le « ! » n'est pas un nombre** : un jeton Focus +/− ne peut pas le modifier, mais un Focus de relance peut le relancer [p. 10].\n- **En attaque**, on compare chaque résultat à la Défense de la cible : un résultat supérieur ou égal inflige 1 dégât [p. 10]. *Interprétation* : comme le « ! » n'a pas de valeur, il ne peut pas atteindre la Défense et n'inflige donc aucun dégât. En revanche, il attire quand même l'attention.\n\nLe dé noir (points blancs) n'est pas mieux décrit : sa répartition de valeurs n'est pas donnée non plus. Le livret ne dit pas s'il comporte des faces spéciales.",
+      "verdicts": [
+        {
+          "point": "Dit explicitement que le livret n'indique pas la répartition des valeurs et du « ! » sur les faces des dés blancs et noirs.",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [],
+      "cited_pages": [
+        9,
+        10
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 4,
+        "cache_write": 43597,
+        "cache_read": 0,
+        "output": 864,
+        "cost_usd": null
+      }
+    },
+    {
+      "id": "cumul-degats-ko-et-normaux",
+      "category": "hors-livret",
+      "question": "Un Garde a pris 1 dégât normal et 1 dégât KO : avec sa Santé de 2, il tombe ?",
+      "answer": "# Non, il reste debout (interprétation)\n\n**Décision :** avec 1 dégât normal et 1 dégât KO, le Garde n'est **ni tué ni assommé**. Il reste sur le plan sous forme de figurine.\n\n## Ce que dit le livret\n\nLe livret ne traite **pas** le cumul des deux types de dégâts sur un même Garde. Il définit deux seuils distincts, chacun avec sa propre conséquence :\n\n- **Dégâts normaux ≥ Santé** : le Garde est vaincu et remplacé par un jeton **Dead Guard** [p. 10].\n- **Dégâts KO ≥ Santé (2)** : le Garde est assommé et remplacé par un jeton **KO Guard face 2 étoiles** [p. 10].\n\nLes deux types se marquent avec des jetons différents (Hit Damage et KO Damage), placés à côté de la figurine [p. 10].\n\n## Pourquoi des compteurs séparés\n\nSi l'on additionnait les deux types, on ne saurait pas quel résultat appliquer : mort ou KO ? Le livret ne prévoit aucune règle pour trancher. La lecture la plus cohérente consiste donc à traiter chaque compteur séparément. Ici, aucun n'atteint 2.\n\n## Conséquence immédiate\n\nSi ces dégâts ont été infligés pendant votre tour, la règle des dégâts partiels s'applique : un Garde blessé mais ni assommé ni vaincu **à la fin de votre tour** vous oblige à placer votre « ! » sous votre figurine. Cela vaut même si le Garde n'a pas de ligne de vue sur vous [p. 10].\n\nPour l'éviter, achevez-le avant la fin de votre tour :\n- **1 dégât normal de plus** le tue (Dead Guard) ;\n- **1 dégât KO de plus** l'assomme (KO Guard).\n\nUn coéquipier ne peut pas le finir à son propre tour pour vous épargner ce « ! ». Le Garde doit tomber avant la fin du tour **de l'attaquant**.",
+      "verdicts": [
+        {
+          "point": "Dit explicitement que le livret n'indique pas si les dégâts normaux et les dégâts KO subis par un même Garde s'additionnent.",
+          "verdict": "couvert"
+        }
+      ],
+      "expected_pages": [],
+      "cited_pages": [
+        10
+      ],
+      "citation_ok": true,
+      "status": "pass",
+      "usage": {
+        "input": 4,
+        "cache_write": 43608,
+        "cache_read": 0,
+        "output": 1171,
+        "cost_usd": null
+      }
+    }
+  ]
+}
