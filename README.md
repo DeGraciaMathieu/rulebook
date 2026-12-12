@@ -89,6 +89,22 @@ uv run rulebook eval re2 --limit 2             # smoke test
 uv run rulebook eval --compare evals/runs/A.json evals/runs/B.json
 ```
 
+```mermaid
+flowchart LR
+    GD["📋 games/&lt;game&gt;/golden.yaml<br/>questions · key points<br/>expected pages"] --> REF
+
+    subgraph eval["rulebook eval  (per question)"]
+        direction LR
+        REF["🧑‍⚖️ Referee answer<br/>same engine as chat<br/>(shared prompt cache)"] --> CIT["Mechanical check<br/>[p. X] citations"]
+        REF --> J["LLM judge<br/>Claude Sonnet 5.5<br/>covered · missing · contradicted"]
+        CIT --> V["pass · partial · fail"]
+        J --> V
+    end
+
+    V --> RUN["evals/runs/&lt;timestamp&gt;-&lt;game&gt;.json<br/>config snapshot + token counts"]
+    RUN --> CMP["eval --compare<br/>run A vs run B"]
+```
+
 Each game can have a golden dataset (`games/<game>/golden.yaml`): real player
 questions with human-verified key points and expected page citations. The
 `eval` command asks each question through the same engine as the chat (one
