@@ -8,6 +8,25 @@ images/icons), then lets you ask rules questions in a terminal chat.
 No RAG, no vector database: rulebooks easily fit in the model's context,
 and that is what makes the tool accurate.
 
+```mermaid
+flowchart LR
+    subgraph ingest["rulebook ingest  (once per game)"]
+        direction LR
+        PDF["📄 Rulebook PDF<br/>text + images"] --> P1["Pass 1<br/>Claude Opus 5.5<br/>exhaustive extraction"]
+        P1 --> P2["Pass 2<br/>review against the PDF<br/>fixes · edge cases"]
+    end
+
+    P2 --> KB["games/&lt;game&gt;/<br/>rules.md<br/>edge-cases.md<br/>meta.json"]
+
+    subgraph chat["rulebook chat / serve"]
+        direction LR
+        SP["System prompt<br/>(prompt caching)"] --> REF["🧑‍⚖️ Referee answer<br/>rule + page cited"]
+        Q["❓ Rules question"] --> REF
+    end
+
+    KB --> SP
+```
+
 1. **Ingestion** (`rulebook ingest`) — the PDF is sent as-is to
    Claude Opus 5.5, which sees each page as text + image (so it reads
    icons, diagrams and illustrated examples). Two passes:
