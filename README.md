@@ -102,15 +102,15 @@ so two runs (e.g. Opus vs Sonnet as the referee) can be compared with
 ## Backends
 
 By default rulebook calls the Anthropic API directly (`anthropic` SDK, billed
-in API credits). Two other backends are available for `chat` and `eval`:
+in API credits). Two other backends are available:
 
-- `claude` routes requests through Claude Code in headless mode (`claude -p`),
-  so they are covered by a Claude subscription (Pro/Max) instead of API
-  credits;
-- `openai` calls the OpenAI API (`OPENAI_API_KEY`), mainly to benchmark the
-  referee on other models: `claude-opus-5-5` / `claude-sonnet-5-5` are mapped
-  to `gpt-6.2-astra` / `gpt-6.2-sol` (see `OPENAI_MODEL` in
-  `rulebook/config.py`).
+- `claude` (for `chat` and `eval`) routes requests through Claude Code in
+  headless mode (`claude -p`), so they are covered by a Claude subscription
+  (Pro/Max) instead of API credits;
+- `openai` (for `ingest`, `chat` and `eval`) calls the OpenAI API
+  (`OPENAI_API_KEY`), mainly to benchmark the pipeline on other models:
+  `claude-opus-5-5` / `claude-sonnet-5-5` are mapped to `gpt-6.2-astra` /
+  `gpt-6.2-sol` (see `OPENAI_MODEL` in `rulebook/config.py`).
 
 ```bash
 uv run rulebook chat re2 --backend claude
@@ -123,8 +123,10 @@ Requirements and caveats:
 - Claude Code must be installed and logged in with the claude.ai account
   (`/login`). The subprocess strips `ANTHROPIC_API_KEY` from its environment,
   because a key would silently take precedence over the subscription login.
-- Chat answers are not streamed on these backends, and `--pdf` mode and
-  `ingest` remain Anthropic-API-only.
+- Chat answers are not streamed on these backends, and `--pdf` mode remains
+  Anthropic-API-only. `ingest` works on `api` and `openai` (both expose a
+  files API for the PDF) but not on `claude`: there is no way to hand a PDF
+  to `claude -p`.
 - The dollar amounts shown are Claude Code's client-side tracking, not a
   bill — subscription usage counts against the plan's rate limits.
 - Anthropic requires an API key for products built for third parties; the

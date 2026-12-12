@@ -34,6 +34,13 @@ def main() -> None:
     p_ingest.add_argument(
         "--name", help="Nom du jeu (par défaut : déduit du nom du fichier)"
     )
+    p_ingest.add_argument(
+        "--backend",
+        choices=["api", "openai"],
+        help="api : crédits API Anthropic (défaut) ; openai : OpenAI API "
+        "(ou RULEBOOK_BACKEND ; claude non supporté : pas d'envoi de PDF "
+        "en headless)",
+    )
 
     p_chat = sub.add_parser("chat", help="Poser des questions de règles sur un jeu")
     p_chat.add_argument("game", help="Identifiant du jeu (voir `rulebook list`)")
@@ -90,7 +97,7 @@ def main() -> None:
         if args.command == "ingest":
             from .ingest import ingest
 
-            ingest(args.pdf, args.name)
+            ingest(args.pdf, args.name, backend_name=args.backend)
         elif args.command == "chat":
             from .chat import chat
 

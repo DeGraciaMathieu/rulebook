@@ -8,6 +8,7 @@ from pathlib import Path
 import anthropic
 from rich.console import Console
 
+from .backends import BackendError, get_backend
 from .config import (
     BETAS,
     EDGE_CASES_FILE,
@@ -154,43 +155,121 @@ def _stream_pass(client: anthropic.Anthropic, content: list, label: str) -> str:
     return "".join(parts)
 
 
-def ingest(pdf_path: str, name: str | None = None) -> None:
+def _openai_stream_pass(backend, file_id: str, prompt: str, label: str) -> str:
+    """Une passe sur l'OpenAI API en streaming, même affichage que _stream_pass."""
+    import openai
+
+    model = backend.resolve_model(MODEL)
+    console.print(f"[bold cyan]{label}[/bold cyan] (modèle : {model})")
+    parts: list[str] = []
+    usage = None
+    finish_reason = None
+    try:
+        stream = backend._client.chat.completions.create(
+            model=model,
+            stream=True,
+            stream_options={"include_usage": True},
+            messages=[
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "file", "file": {"file_id": file_id}},
+                        {"type": "text", "text": prompt},
+                    ],
+                }
+            ],
+        )
+        for chunk in stream:
+            if chunk.usage:
+                usage = chunk.usage
+            if chunk.choices:
+                choice = chunk.choices[0]
+                if choice.delta and choice.delta.content:
+                    parts.append(choice.delta.content)
+                    total = sum(len(p) for p in parts)
+                    print(f"\r  {total:,} caractères extraits…", end="", flush=True)
+                if choice.finish_reason:
+                    finish_reason = choice.finish_reason
+    except openai.OpenAIError as exc:
+        raise BackendError(str(exc)) from exc
+    print()
+
+    if finish_reason == "content_filter":
+        raise BackendError("Requête refusée par l'API OpenAI (content_filter).")
+    if finish_reason == "length":
+        console.print(
+            "[yellow]Attention : la réponse a été tronquée (limite de tokens "
+            "atteinte). Le document extrait est incomplet.[/yellow]"
+        )
+    if usage:
+        console.print(
+            f"  [dim]tokens : {usage.prompt_tokens:,} entrée / "
+            f"{usage.completion_tokens:,} sortie[/dim]"
+        )
+    return "".join(parts)
+
+
+def ingest(
+    pdf_path: str, name: str | None = None, backend_name: str | None = None
+) -> None:
     pdf = Path(pdf_path).expanduser().resolve()
     if not pdf.is_file():
         console.print(f"[red]Fichier introuvable : {pdf}[/red]")
         sys.exit(1)
+
+    backend = get_backend(backend_name)
+    if backend.name == "claude":
+        raise BackendError(
+            "L'ingestion n'est pas disponible sur le backend claude : elle "
+            "envoie le PDF au modèle via une API de fichiers, ce que "
+            "`claude -p` ne permet pas. Utilise --backend api ou openai."
+        )
 
     game_name = name or pdf.stem.replace("_", " ").replace("-", " ").strip()
     slug = slugify(game_name)
     game_dir = GAMES_DIR / slug
     game_dir.mkdir(parents=True, exist_ok=True)
 
-    client = anthropic.Anthropic()
-
     console.print(f"Jeu : [bold]{game_name}[/bold] (identifiant : {slug})")
     console.print(f"Envoi du PDF ({pdf.stat().st_size / 1_048_576:.1f} Mo)…")
-    uploaded = client.files.upload(file=pdf)
-    console.print(f"  [dim]file_id : {uploaded.id}[/dim]")
 
-    document_block = {
-        "type": "document",
-        "source": {"type": "file", "file_id": uploaded.id},
-        "title": game_name,
-    }
+    if backend.name == "openai":
+        import openai
 
-    rules = _stream_pass(
-        client,
-        [document_block, {"type": "text", "text": EXTRACTION_PROMPT}],
-        "Passe 1/2 — extraction complète des règles",
-    )
+        try:
+            with pdf.open("rb") as fh:
+                uploaded = backend._client.files.create(file=fh, purpose="user_data")
+        except openai.OpenAIError as exc:
+            raise BackendError(str(exc)) from exc
+        console.print(f"  [dim]file_id : {uploaded.id}[/dim]")
+
+        def run_pass(prompt: str, label: str) -> str:
+            return _openai_stream_pass(backend, uploaded.id, prompt, label)
+
+        # file_id réservé aux fichiers Anthropic : chat --pdf re-téléversera.
+        meta_file_id = None
+    else:
+        client = backend._client
+        uploaded = client.files.upload(file=pdf)
+        console.print(f"  [dim]file_id : {uploaded.id}[/dim]")
+        document_block = {
+            "type": "document",
+            "source": {"type": "file", "file_id": uploaded.id},
+            "title": game_name,
+        }
+
+        def run_pass(prompt: str, label: str) -> str:
+            return _stream_pass(
+                client, [document_block, {"type": "text", "text": prompt}], label
+            )
+
+        meta_file_id = uploaded.id
+
+    rules = run_pass(EXTRACTION_PROMPT, "Passe 1/2 — extraction complète des règles")
     (game_dir / RULES_FILE).write_text(rules, encoding="utf-8")
 
-    edge_cases = _stream_pass(
-        client,
-        [
-            document_block,
-            {"type": "text", "text": EDGE_CASES_PROMPT.format(rules=rules)},
-        ],
+    edge_cases = run_pass(
+        EDGE_CASES_PROMPT.format(rules=rules),
         "Passe 2/2 — vérification, icônes et cas limites",
     )
     (game_dir / EDGE_CASES_FILE).write_text(edge_cases, encoding="utf-8")
@@ -199,8 +278,9 @@ def ingest(pdf_path: str, name: str | None = None) -> None:
         "name": game_name,
         "slug": slug,
         "pdf": str(pdf),
-        "file_id": uploaded.id,
-        "model": MODEL,
+        "file_id": meta_file_id,
+        "backend": backend.name,
+        "model": backend.resolve_model(MODEL),
         "ingested_at": datetime.now(timezone.utc).isoformat(),
     }
     (game_dir / META_FILE).write_text(
