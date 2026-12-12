@@ -1,4 +1,4 @@
-"""Point d'entrée : rulebook ingest | chat | list."""
+"""Point d'entrée : rulebook ingest | chat | serve | list | golden | eval."""
 
 import argparse
 import json
@@ -63,6 +63,24 @@ def main() -> None:
 
     sub.add_parser("list", help="Lister les jeux ingérés")
 
+    p_golden = sub.add_parser(
+        "golden",
+        help="Générer un brouillon de golden dataset pour un jeu (à relire)",
+    )
+    p_golden.add_argument("game", help="Identifiant du jeu (voir `rulebook list`)")
+    p_golden.add_argument(
+        "--count", type=int, default=15, help="Nombre de questions (défaut : 15)"
+    )
+    p_golden.add_argument(
+        "--force", action="store_true", help="Écraser un golden.yaml existant"
+    )
+    p_golden.add_argument(
+        "--backend",
+        choices=["api", "claude", "openai"],
+        help="api : crédits API Anthropic (défaut) ; claude : abonnement via "
+        "Claude Code ; openai : OpenAI API (ou RULEBOOK_BACKEND)",
+    )
+
     p_eval = sub.add_parser(
         "eval", help="Évaluer l'arbitre contre le golden dataset d'un jeu"
     )
@@ -102,6 +120,15 @@ def main() -> None:
             from .chat import chat
 
             chat(args.game, include_pdf=args.pdf, backend_name=args.backend)
+        elif args.command == "golden":
+            from .golden import generate_golden
+
+            generate_golden(
+                args.game,
+                count=args.count,
+                backend_name=args.backend,
+                force=args.force,
+            )
         elif args.command == "eval":
             from .eval import compare, run_eval
 

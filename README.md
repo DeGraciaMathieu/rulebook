@@ -106,7 +106,9 @@ flowchart LR
 ```
 
 Each game can have a golden dataset (`games/<game>/golden.yaml`): real player
-questions with human-verified key points and expected page citations. The
+questions with human-verified key points and expected page citations. A first
+draft can be generated with `rulebook golden <game>` (from the extracted
+knowledge base), then reviewed by hand against the physical rulebook. The
 `eval` command asks each question through the same engine as the chat (one
 shot, shared prompt cache), then grades the answer in two layers: a mechanical
 check of the `[p. X]` citations, and an LLM judge (Claude Sonnet 5.5) that

@@ -22,6 +22,7 @@ GAMES_DIR = Path(__file__).resolve().parent.parent / "games"
 RULES_FILE = "rules.md"
 EDGE_CASES_FILE = "edge-cases.md"
 META_FILE = "meta.json"
+GOLDEN_FILE = "golden.yaml"
 
 
 def slugify(name: str) -> str:

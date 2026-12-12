@@ -1,0 +1,134 @@
+# Golden dataset — mgs.
+#
+# Brouillon généré par `rulebook golden mgs` (modèle : claude-opus-5-5).
+# Chaque entrée : une question de joueur, les points clés que la réponse doit
+# contenir (À VÉRIFIER contre le livret physique avant de servir de référence),
+# et les pages attendues dans la citation [p. X].
+# `expected_pages: []` signifie qu'aucune citation n'est exigée (question hors
+# livret). Ne jamais recopier ces questions dans edge-cases.md : on mesurerait
+# de la mémorisation, pas de la compréhension.
+
+- id: nombre-actions-par-tour
+  category: base
+  question: "J'ai combien d'actions à mon tour, et est-ce que je peux faire deux fois la même ?"
+  key_points:
+    - "Un joueur dispose de 4 actions par tour."
+    - "Une action s'effectue en plaçant le nombre requis de jetons Action sur l'emplacement de l'action."
+    - "On peut répéter une même action, en payant son coût à chaque fois."
+    - "Un joueur n'est pas obligé d'utiliser tous ses jetons Action."
+  expected_pages: [8, 13]
+- id: preparation-pioche-guard-order
+  category: base
+  question: "En début de mission d'infiltration, on prépare comment la pioche des ordres des Gardes ?"
+  key_points:
+    - "Les cartes Guard Order bleues et rouges sont mélangées séparément, selon la définition de la mise en place du stage."
+    - "Les cartes bleues sont empilées au-dessus des rouges pour former la pioche Guard Order."
+    - "La pioche est placée sur l'emplacement prévu du Guard Dashboard."
+    - "La pioche Guard Reaction est mélangée et placée sur son propre emplacement du Guard Dashboard."
+  expected_pages: [7]
+- id: jet-attaque-garde-contre-joueur
+  category: base
+  question: "Quand un Garde m'attaque, qui lance les dés et combien ?"
+  key_points:
+    - "C'est le joueur attaqué qui lance les dés de l'attaque d'un Garde."
+    - "L'attaque d'un Garde se fait avec 2 dés noirs, indiqués sur le Guard Dashboard."
+    - "Chaque résultat supérieur ou égal à la Défense du joueur lui inflige 1 dégât."
+    - "Les Gardes n'attaquent les joueurs que pendant la phase ennemie ou quand un joueur leur saute par-dessus."
+    - "Le joueur ciblé peut utiliser ses jetons Focus qui agissent sur les dés lors de cette attaque."
+  expected_pages: [10, 17]
+- id: conditions-echec-stage
+  category: base
+  question: "Dans quels cas est-ce qu'on perd la mission ?"
+  key_points:
+    - "Le stage est perdu si un joueur est Killed in Action (KIA)."
+    - "Le stage est perdu si les joueurs manquent de temps, ce qui révèle la carte Game Over de la pioche Guard Order."
+    - "Le stage est perdu si une condition d'échec propre au stage se réalise."
+    - "Ces conditions d'échec s'appliquent même au cours de l'action qui accomplit le dernier objectif."
+  expected_pages: [5]
+- id: limite-cartes-system-otacon
+  category: base
+  question: "Otacon peut garder combien de cartes System devant lui ?"
+  key_points:
+    - "System Search coûte 1 action et permet de piocher 1 carte System, sur un Terminal piraté ou à côté de l'un d'eux."
+    - "Otacon peut avoir au maximum 3 cartes System à côté de son plateau."
+    - "S'il en pioche une 4e, il en remet une au-dessus ou en dessous du deck System."
+  expected_pages: [11]
+- id: test-bruit-sans-garde-dans-zone
+  category: piege
+  question: "J'ai fait deux Dash, mais il n'y a aucun Garde dans ma zone : je dois quand même lancer des dés pour le bruit ?"
+  key_points:
+    - "Le test de bruit n'a lieu que s'il y a un Garde dans la zone du joueur."
+    - "Le test de bruit se fait à la fin du tour du joueur."
+    - "On lance 1 dé blanc par jeton Action posé sur des actions bruyantes."
+    - "Si au moins un « ! » sort, le joueur attire l'attention sur sa case actuelle."
+  expected_pages: [9]
+- id: point-interrogation-zone-sans-joueur
+  category: piege
+  question: "Si je laisse mon jeton « ? » dans une zone puis que j'en sors, les Gardes de cette zone vont venir voir ?"
+  key_points:
+    - "Une zone est active si elle contient au moins une figurine de joueur ou le jeton Attention face « ! » d'un joueur."
+    - "Un jeton face « ? » ne suffit pas à rendre une zone active."
+    - "En section III de la carte Guard Order, seuls les Gardes des zones actives sont activés."
+  expected_pages: [6, 13, 14]
+- id: reveil-garde-assomme
+  category: piege
+  question: "On vient d'assommer un Garde : il se relève dès le prochain Waken Guard ?"
+  key_points:
+    - "Un Garde assommé est remplacé par un jeton KO Guard face 2 étoiles."
+    - "Waken Guard remplace d'abord chaque jeton KO Guard face 1 étoile par un Garde."
+    - "Ensuite seulement, Waken Guard retourne les jetons KO Guard face 2 étoiles sur leur face 1 étoile."
+    - "Waken Guard ne s'applique qu'aux zones actives."
+  expected_pages: [10, 13]
+- id: saute-mouton-par-dessus-deux-gardes
+  category: cas-limite
+  question: "Je passe par-dessus deux Gardes collés l'un à l'autre : ça me coûte combien de déplacement et qu'est-ce qui se passe ?"
+  key_points:
+    - "Sauter par-dessus n'importe quel nombre de figurines adjacentes compte comme 1 seule case de déplacement."
+    - "Chaque ennemi survolé attaque le joueur."
+    - "Ces attaques ne nécessitent pas de ligne de vue."
+    - "Le joueur place son « ! » sous sa figurine après avoir terminé son mouvement."
+  expected_pages: [8]
+- id: garde-blesse-non-neutralise-fin-tour
+  category: cas-limite
+  question: "J'ai touché un Garde sans l'assommer ni le tuer, et je n'ai plus d'actions : il se passe quelque chose alors qu'il ne me voit pas ?"
+  key_points:
+    - "Si un joueur inflige des dégâts à un Garde sans l'assommer ni le vaincre avant la fin de son tour, l'ennemi est alerté."
+    - "Le joueur place alors son « ! » sous sa figurine à la fin de son tour."
+    - "Un ennemi peut être alerté même s'il n'a pas de ligne de vue sur le joueur."
+  expected_pages: [10]
+- id: apparition-garde-impossible
+  category: cas-limite
+  question: "Un Radio-In demande un renfort, mais toutes les figurines de Garde sont déjà sur le plan : on fait quoi ?"
+  key_points:
+    - "S'il ne reste aucune figurine de Garde dans la réserve, ou si aucune case n'est éligible, on révèle la carte du dessus de la pioche Guard Order et on la place sous la pioche."
+    - "Si plusieurs Gardes doivent apparaître, on les place un par un."
+    - "Si la carte Game Over est révélée, à quelque moment que ce soit, la partie s'arrête immédiatement et les joueurs échouent."
+  expected_pages: [13]
+- id: icone-double-fleche-courbe-plan
+  category: icone
+  question: "Les deux petites flèches courbes blanches imprimées sur certaines cases du plan, elles servent à quoi ?"
+  key_points:
+    - "Un Garde en Patrol qui termine son déplacement sur cette icône, sans ligne de vue sur un joueur, cherche un nouveau chemin."
+    - "Si le Garde passe sur cette icône avec du déplacement restant, on l'ignore et il ne pivote pas."
+    - "Un jeton Porte verrouillée recouvre l'icône de sa case, et les Gardes l'ignorent alors."
+  expected_pages: [15, 17]
+- id: icone-point-exclamation-sur-de
+  category: icone
+  question: "Mon dé blanc affiche un « ! » rouge : est-ce que je peux le transformer avec mon jeton Focus +2 ?"
+  key_points:
+    - "Le « ! » d'un dé n'est pas un nombre et ne peut pas être modifié par les jetons Focus +/−."
+    - "Le « ! » peut être relancé par un jeton Focus de relance."
+    - "Obtenir au moins un « ! » sur un jet de dés blancs fait attirer l'attention sur sa case, y compris en attaque."
+  expected_pages: [9, 10]
+- id: repartition-faces-des
+  category: hors-livret
+  question: "Sur un dé blanc, il y a combien de faces « ! » et quelles valeurs ?"
+  key_points:
+    - "Dit explicitement que le livret n'indique pas la répartition des valeurs et du « ! » sur les faces des dés blancs et noirs."
+  expected_pages: []
+- id: cumul-degats-ko-et-normaux
+  category: hors-livret
+  question: "Un Garde a pris 1 dégât normal et 1 dégât KO : avec sa Santé de 2, il tombe ?"
+  key_points:
+    - "Dit explicitement que le livret n'indique pas si les dégâts normaux et les dégâts KO subis par un même Garde s'additionnent."
+  expected_pages: []

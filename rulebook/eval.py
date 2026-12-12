@@ -11,12 +11,11 @@ from rich.console import Console
 from rich.table import Table
 
 from .backends import BackendError, get_backend
-from .config import GAMES_DIR, JUDGE_MODEL, MODEL
+from .config import GAMES_DIR, GOLDEN_FILE, JUDGE_MODEL, MODEL
 from .kb import GameNotFoundError, build_system, load_game
 
 console = Console()
 
-GOLDEN_FILE = "golden.yaml"
 RUNS_DIR = Path(__file__).resolve().parent.parent / "evals" / "runs"
 
 # Prix en $ / M tokens (entrée, écriture cache, lecture cache, sortie).
